@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a confident, technical studio site for B2B sales leaders
-   IDEA a running GTM engine: signals flow through stations like a build pipeline
-   PICTURE five live stations on a green band, a pulse travelling the track from signal to deal
-   COLOUR white ground, ink #0b0b10, signal green #00a862 band, mist #eafaf2; night #07130d
+/* VOICE personal one-pager for a GTM engineer, calm and confident
+   IDEA a portrait poster: the person first, then what he builds
+   PICTURE full-bleed portrait hero, headline on the open wall
+   COLOUR white ground, ink #0b0b10, warm wall beige from the photo, signal green #00a862 accent
    TYPE Space Grotesk 500/700 + Inter
-   LAYOUT headline across full width, engine full-bleed beneath, ruled figure row; phone stacks stations */
+   LAYOUT photo hero, about, services grid, steps, tools, LinkedIn contact; phone stacks photo above text */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f5ee);--mute:light-dark(#4a4f57,#9fb5a9);--g:#00a862;--gd:light-dark(#007a47,#3fd18f);--mist:light-dark(#eafaf2,#0d2219);--card:light-dark(#fff,#0f2a1e);--line:light-dark(#dfe7e2,#1f3a2d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -56,23 +56,7 @@ nav ul a:hover{color:var(--ink)}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .hero .lead{font-size:18px;color:var(--mute);max-width:46ch;margin-bottom:20px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.engine{background:var(--g);padding-block:clamp(32px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
-.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-.track::before{content:"";position:absolute;left:4%;right:4%;top:28px;height:3px;background:rgba(0,0,0,.18);border-radius:2px}
-.pulse{position:absolute;z-index:2;top:22px;left:4%;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.3);animation:run 7s linear infinite}
-@keyframes run{0%{left:4%}100%{left:calc(96% - 15px)}}
-@media(prefers-reduced-motion:reduce){.pulse{animation:none;left:calc(96% - 15px)}html{scroll-behavior:auto}}
-.st{position:relative;display:flex;flex-direction:column;gap:12px}
-.st .dot{width:56px;height:56px;border-radius:16px;background:#0b0b10;color:#b8f5d0;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;z-index:1}
-.st .card{background:#fff;color:#0b0b10;border-radius:14px;padding:14px;flex:1;box-shadow:0 1px 0 rgba(0,0,0,.08),0 8px 18px -10px rgba(0,40,20,.45);font-size:14px;line-height:1.45}
-.st h3{font-size:17px;color:#0b0b10}
-.st .k{color:#5b6168;font-size:13px}
-.st .row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #edf1ee;padding-top:6px;margin-top:6px}
-.st .row span:last-child{font-weight:600;white-space:nowrap}
-.meter{height:8px;border-radius:4px;background:#e3efe8;margin-top:8px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--g)}
-.tag{display:inline-block;background:#eafaf2;color:#007a47;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600}
-.note{color:#063d24;font-size:13px;margin-top:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .figs div{padding:22px 20px 22px 0}
 .figs b{display:block;font:700 clamp(26px,3vw,36px) "Space Grotesk",sans-serif;letter-spacing:-.02em}
@@ -127,8 +111,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 @media(max-width:600px){.reach{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-template-columns:repeat(3,minmax(0,1fr))}.track::before,.pulse{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
-@media(max-width:600px){nav ul{margin-left:0;width:100%;gap:2px 16px}.track,.grid3{grid-template-columns:minmax(0,1fr)}.st{flex-direction:row;align-items:flex-start}.st .dot{width:44px;height:44px;flex:none;font-size:13px;border-radius:12px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
+@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:600px){nav ul{margin-left:0;width:100%;gap:2px 16px}.grid3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -152,18 +136,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     </div>
   </div>
 </header>
-
-<section class="engine" aria-label="Exempel på ett GTM-flöde"><div class="wrap">
-  <div class="track">
-    <span class="pulse" aria-hidden="true"></span>
-    <div class="st"><span class="dot">Signal</span><div class="card"><h3>Något händer</h3><p class="k">Nordvik Logistik AB</p><p>Rekryterar ny säljchef och tre SDR:er</p><div class="row"><span class="k">Källa</span><span>Jobbannons</span></div></div></div>
-    <div class="st"><span class="dot">Data</span><div class="card"><h3>Berikning</h3><div class="row"><span class="k">Anställda</span><span>140</span></div><div class="row"><span class="k">Omsättning</span><span>312 MSEK</span></div><div class="row"><span class="k">CRM-system</span><span>HubSpot</span></div><div class="row"><span class="k">Beslutsfattare</span><span>CRO hittad</span></div></div></div>
-    <div class="st"><span class="dot">Score</span><div class="card"><h3>Prioritering</h3><p class="k">Matchar ICP och har aktiv signal</p><p style="font:700 28px 'Space Grotesk',sans-serif;margin-top:6px">86<span class="k" style="font:400 14px Inter"> / 100</span></p><div class="meter"><i style="width:86%"></i></div><p style="margin-top:8px"><span class="tag">Tier A</span></p></div></div>
-    <div class="st"><span class="dot">AI</span><div class="card"><h3>Budskap</h3><p class="k">Utkast till säljaren</p><p>”Såg att ni bygger ut säljteamet. När tre nya SDR:er börjar samtidigt brukar det första problemet vara…”</p></div></div>
-    <div class="st"><span class="dot">CRM</span><div class="card"><h3>Uppföljning</h3><div class="row"><span class="k">Kontakt</span><span>Skapad</span></div><div class="row"><span class="k">Ägare</span><span>Säljare A</span></div><div class="row"><span class="k">Uppgift</span><span>Ring tis 09:30</span></div><div class="row"><span class="k">Sekvens</span><span>Startad</span></div></div></div>
-  </div>
-  <p class="note">Exempel med påhittat bolag. Så här ser ett av flödena jag bygger ut när det körs.</p>
-</div></section>
 
 <section class="band" id="om"><div class="wrap about">
   <h2>Om mig</h2>
