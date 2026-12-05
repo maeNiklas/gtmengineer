@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gtmengineer.se</title>
+<meta name="description" content="Niklas, GTM engineer. Jag bygger signalbaserade säljmotorer med data, automation och AI åt B2B-bolag.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident, technical studio site for B2B sales leaders
+   IDEA a running GTM engine: signals flow through stations like a build pipeline
+   PICTURE five live stations on a green band, a pulse travelling the track from signal to deal
+   COLOUR white ground, ink #0b0b10, signal green #00a862 band, mist #eafaf2; night #07130d
+   TYPE Space Grotesk 500/700 + Inter
+   LAYOUT headline across full width, engine full-bleed beneath, ruled figure row; phone stacks stations */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e8f5ee);--mute:light-dark(#4a4f57,#9fb5a9);--g:#00a862;--gd:light-dark(#007a47,#3fd18f);--mist:light-dark(#eafaf2,#0d2219);--card:light-dark(#fff,#0f2a1e);--line:light-dark(#dfe7e2,#1f3a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,64px);font-weight:700;max-width:16ch}
+h2{font-size:clamp(28px,3.4vw,42px);font-weight:700;max-width:22ch}
+h3{font-size:19px;font-weight:500}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font:700 20px "Space Grotesk",sans-serif;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:4px;background:var(--g);display:inline-block}
+.logo b{color:var(--gd);font-weight:700}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 0;display:inline-block}
+nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--gd)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero .lead{font-size:18px;color:var(--mute);max-width:46ch;margin-bottom:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.engine{background:var(--g);padding-block:clamp(32px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px);position:relative}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.track::before{content:"";position:absolute;left:4%;right:4%;top:28px;height:3px;background:rgba(0,0,0,.18);border-radius:2px}
+.pulse{position:absolute;z-index:2;top:22px;left:4%;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.3);animation:run 7s linear infinite}
+@keyframes run{0%{left:4%}100%{left:calc(96% - 15px)}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;left:calc(96% - 15px)}html{scroll-behavior:auto}}
+.st{position:relative;display:flex;flex-direction:column;gap:12px}
+.st .dot{width:56px;height:56px;border-radius:16px;background:#0b0b10;color:#b8f5d0;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;z-index:1}
+.st .card{background:#fff;color:#0b0b10;border-radius:14px;padding:14px;flex:1;box-shadow:0 1px 0 rgba(0,0,0,.08),0 8px 18px -10px rgba(0,40,20,.45);font-size:14px;line-height:1.45}
+.st h3{font-size:17px;color:#0b0b10}
+.st .k{color:#5b6168;font-size:13px}
+.st .row{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #edf1ee;padding-top:6px;margin-top:6px}
+.st .row span:last-child{font-weight:600;white-space:nowrap}
+.meter{height:8px;border-radius:4px;background:#e3efe8;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--g)}
+.tag{display:inline-block;background:#eafaf2;color:#007a47;border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600}
+.note{color:#063d24;font-size:13px;margin-top:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs div{padding:22px 20px 22px 0}
+.figs b{display:block;font:700 clamp(26px,3vw,36px) "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.figs span{color:var(--mute);font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px 64px;align-items:start}
+.prose p+p{margin-top:14px}
+.prose{font-size:17px;color:var(--mute)}
+.prose strong{color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:15px}
+td:first-child{font-weight:600;white-space:nowrap}
+th.us,td.us{background:var(--mist)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.box{background:var(--mist);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.box p{color:var(--mute);font-size:15px}
+.box svg{width:40px;height:40px}
+.box ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.steps li{padding:18px 20px 0 0;position:relative}
+.steps li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--g);border:3px solid var(--bg)}
+.steps .w{font:500 14px "Space Grotesk",sans-serif;color:var(--gd)}
+.steps p{color:var(--mute);font-size:15px;margin-top:6px}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;background:var(--card)}
+.chip small{color:var(--mute);font-size:13px;margin-left:6px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:500 18px "Space Grotesk",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+summary::after{content:"+";color:var(--gd);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:68ch}
+.contact{background:#0b0b10;color:#e8f5ee}
+.contact h2{color:#fff}
+.contact .prose{color:#b5c2bb}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#b5c2bb}
+label.full,.full{grid-column:1/-1}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid #34423a;background:#121a16;color:#fff;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--g);outline:none}
+.contact .btn{background:var(--g);color:#04140b}
+.contact .btn:hover{background:#b8f5d0}
+#ok{display:none;background:#0f2a1e;border:1px solid var(--g);border-radius:12px;padding:16px;color:#d6f5e4}
+.mail{font-weight:600;color:#b8f5d0}
+footer{border-top:1px solid #1f2a24;background:#0b0b10;color:#8fa198;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px 64px;align-items:start}
+.mono{aspect-ratio:1;border-radius:28px;background:var(--g);display:grid;place-items:center;position:relative;overflow:hidden}
+.mono::after{content:"";position:absolute;inset:auto -20% -35% -20%;height:70%;background:#0b0b10;border-radius:50% 50% 0 0}
+.mono span{font:700 clamp(96px,14vw,180px)/1 "Space Grotesk",sans-serif;color:#b8f5d0;position:relative;z-index:1;margin-top:-18%}
+.ways{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ways li{border-top:3px solid var(--g);padding-top:12px;color:var(--mute);font-size:15px}
+.ways b{display:block;color:var(--ink);font:500 18px "Space Grotesk",sans-serif;margin-bottom:4px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.mono{max-width:220px}}
+@media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-template-columns:repeat(3,minmax(0,1fr))}.track::before,.pulse{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:600px){nav ul{margin-left:0;width:100%;gap:2px 16px}.track,.grid3,form{grid-template-columns:minmax(0,1fr)}.st{flex-direction:row;align-items:flex-start}.st .dot{width:44px;height:44px;flex:none;font-size:13px;border-radius:12px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+<nav aria-label="Huvudmeny"><div class="wrap">
+  <a class="logo" href="#top"><i aria-hidden="true"></i><span>gtmengineer<b>.se</b></span></a>
+  <ul>
+    <li><a href="#om">Om mig</a></li>
+    <li><a href="#vad">Vad är GTM engineering</a></li>
+    <li><a href="#bygger">Det jag bygger</a></li>
+    <li><a href="#process">Så jobbar jag</a></li>
+    <li><a href="#faq">Frågor</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <h1>Hej, jag är Niklas. Jag bygger säljmotorer.</h1>
+  <div>
+    <p class="lead">Jag är GTM engineer. Jag kopplar ihop data, signaler, AI och ert CRM till ett flöde som hittar rätt bolag i rätt läge och ger era säljare något vettigt att säga.</p>
+    <div class="cta"><a class="btn" href="#kontakt">Boka ett samtal med mig</a><a class="btn ghost" href="#om">Mer om mig</a></div>
+  </div>
+</div></header>
+
+<section class="engine" aria-label="Exempel på ett GTM-flöde"><div class="wrap">
+  <div class="track">
+    <span class="pulse" aria-hidden="true"></span>
+    <div class="st"><span class="dot">Signal</span><div class="card"><h3>Något händer</h3><p class="k">Nordvik Logistik AB</p><p>Rekryterar ny säljchef och tre SDR:er</p><div class="row"><span class="k">Källa</span><span>Jobbannons</span></div></div></div>
+    <div class="st"><span class="dot">Data</span><div class="card"><h3>Berikning</h3><div class="row"><span class="k">Anställda</span><span>140</span></div><div class="row"><span class="k">Omsättning</span><span>312 MSEK</span></div><div class="row"><span class="k">CRM-system</span><span>HubSpot</span></div><div class="row"><span class="k">Beslutsfattare</span><span>CRO hittad</span></div></div></div>
+    <div class="st"><span class="dot">Score</span><div class="card"><h3>Prioritering</h3><p class="k">Matchar ICP och har aktiv signal</p><p style="font:700 28px 'Space Grotesk',sans-serif;margin-top:6px">86<span class="k" style="font:400 14px Inter"> / 100</span></p><div class="meter"><i style="width:86%"></i></div><p style="margin-top:8px"><span class="tag">Tier A</span></p></div></div>
+    <div class="st"><span class="dot">AI</span><div class="card"><h3>Budskap</h3><p class="k">Utkast till säljaren</p><p>”Såg att ni bygger ut säljteamet. När tre nya SDR:er börjar samtidigt brukar det första problemet vara…”</p></div></div>
+    <div class="st"><span class="dot">CRM</span><div class="card"><h3>Uppföljning</h3><div class="row"><span class="k">Kontakt</span><span>Skapad</span></div><div class="row"><span class="k">Ägare</span><span>Säljare A</span></div><div class="row"><span class="k">Uppgift</span><span>Ring tis 09:30</span></div><div class="row"><span class="k">Sekvens</span><span>Startad</span></div></div></div>
+  </div>
+  <p class="note">Exempel med påhittat bolag. Så här ser ett av flödena jag bygger ut när det körs.</p>
+</div></section>
+
+<section class="band"><div class="wrap figs">
+  <div><b>Signaler</b><span>i stället för kalla listor</span></div>
+  <div><b>Automation</b><span>i stället för manuell research</span></div>
+  <div><b>Er stack</b><span>jag bygger i verktygen ni redan har</span></div>
+  <div><b>Dokumenterat</b><span>ni äger och förstår allt jag bygger</span></div>
+</div></section>
+
+<section class="band" id="om" style="padding-top:0"><div class="wrap about">
+  <div class="mono" aria-hidden="true"><span>N</span></div>
+  <div>
+    <h2>Om mig</h2>
+    <div class="prose" style="margin-top:16px">
+      <p><strong>Jag heter Niklas och jobbar som GTM engineer.</strong> Jag hjälper B2B-bolag att sluta jaga kalla listor och i stället bygga ett system som visar vilka bolag som är värda att ringa i dag, och varför.</p>
+      <p>Jag jobbar nära säljare och säljchefer. Ett flöde är bara bra om säljarna faktiskt använder det, så jag bygger det tillsammans med dem och lämnar över något ert team förstår och kan äga.</p>
+    </div>
+    <ul class="ways">
+      <li><b>Konkret</b>Ett fungerande flöde på veckor, inte en strategi på månader.</li>
+      <li><b>Öppet</b>Allt byggs på era konton och dokumenteras.</li>
+      <li><b>Mätbart</b>Möten och pipeline, inte antal skickade mejl.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="vad"><div class="wrap split">
+  <div>
+    <h2>Vad är en GTM engineer?</h2>
+  </div>
+  <div class="prose">
+    <p><strong>GTM står för go-to-market</strong>, allt ett bolag gör för att nå ut, sälja och växa. En GTM engineer är den som bygger maskineriet bakom: datakällor, berikning, lead scoring, automatiserade flöden och AI som skriver utkast.</p>
+    <p>Rollen växte fram när verktyg som Clay, n8n och språkmodeller gjorde det möjligt att göra det tio säljare gjorde förr, med ett flöde. Det kräver någon som förstår både sälj och teknik. Det är det jag gör.</p>
+  </div>
+</div>
+<div class="wrap" style="margin-top:36px">
+  <div class="scroll"><table>
+    <thead><tr><th>Roll</th><th>Fokus</th><th>Typiskt arbete</th><th class="us">GTM engineer</th></tr></thead>
+    <tbody>
+      <tr><td>SDR</td><td>Volym av kontakter</td><td>Manuell research, utskick, samtal</td><td class="us">Ger SDR:en färdiga konton med anledning att höra av sig</td></tr>
+      <tr><td>RevOps</td><td>System och rapportering</td><td>CRM-administration, processer, dashboards</td><td class="us">Bygger flödena som fyller CRM:et med rätt data</td></tr>
+      <tr><td>Growth</td><td>Kanaler och experiment</td><td>Annonser, inbound, A/B-tester</td><td class="us">Gör outbound lika mätbart och testbart som inbound</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="bygger" style="background:var(--mist)"><div class="wrap">
+  <h2>Det jag bygger</h2>
+  <div class="grid3">
+    <div class="box" style="background:var(--card)"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#00a862" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="none" stroke="#00a862" stroke-width="3"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><h3>Signalbaserad prospektering</h3><p>Jag bevakar det som gör ett bolag köpbenäget just nu.</p><ul><li>Rekryteringar och nya chefer</li><li>Finansieringsrundor och expansion</li><li>Besök på er webb och tekniska byten</li></ul></div>
+    <div class="box" style="background:var(--card)"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="7" rx="2" fill="#00a862"/><rect x="4" y="17" width="24" height="7" rx="2" fill="currentColor" opacity=".7"/><rect x="4" y="28" width="16" height="7" rx="2" fill="currentColor" opacity=".35"/></svg><h3>ICP och lead scoring</h3><p>Jag tar fram vilka kunder som faktiskt blir lönsamma och poängsätter resten därefter.</p><ul><li>Analys av vunna och förlorade affärer</li><li>Tiering av konton A, B, C</li><li>Poäng som syns direkt i CRM</li></ul></div>
+    <div class="box" style="background:var(--card)"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="13" height="13" rx="3" fill="currentColor"/><rect x="23" y="23" width="13" height="13" rx="3" fill="#00a862"/><path d="M17 10h10v13" fill="none" stroke="currentColor" stroke-width="3"/></svg><h3>Berikning och datakvalitet</h3><p>Rena, kompletta kontakter i stället för halvtomma rader.</p><ul><li>Waterfall-berikning över flera källor</li><li>Dubblettrensning och normalisering</li><li>Svenska källor som bolagsdata och org.nr</li></ul></div>
+    <div class="box" style="background:var(--card)"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h30v20H16l-8 7v-7H5z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="14" cy="18" r="2.5" fill="#00a862"/><circle cx="20" cy="18" r="2.5" fill="#00a862"/><circle cx="26" cy="18" r="2.5" fill="#00a862"/></svg><h3>AI-personalisering</h3><p>Språkmodeller som skriver utkast utifrån verklig research, på svenska som låter som er.</p><ul><li>Öppningsrader och anledning att höra av sig</li><li>Kontosammanfattningar inför möten</li><li>Säljaren godkänner innan något skickas</li></ul></div>
+    <div class="box" style="background:var(--card)"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="8" cy="20" r="5" fill="#00a862"/><circle cx="32" cy="9" r="5" fill="currentColor"/><circle cx="32" cy="31" r="5" fill="currentColor"/><path d="M12 18l15-7M12 22l15 7" stroke="currentColor" stroke-width="3"/></svg><h3>CRM-automation</h3><p>Leads hamnar hos rätt säljare med rätt uppgift, utan att någon flyttar rader.</p><ul><li>HubSpot, Salesforce, Pipedrive, Attio</li><li>Routing, uppgifter och sekvenser</li><li>Aktivitetsloggning från mejl och möten</li></ul></div>
+    <div class="box" style="background:var(--card)"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 34V6M5 34h30" stroke="currentColor" stroke-width="3" fill="none"/><path d="M10 28l8-8 6 5 10-13" stroke="#00a862" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Mätning och iteration</h3><p>Varje flöde mäts så att ni ser vad som ger möten och vad som bara ger brus.</p><ul><li>Svarsfrekvens per signal och segment</li><li>Pipeline per kampanj</li><li>Löpande tester av budskap</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <h2>Så jobbar jag: från första samtal till motor i drift</h2>
+  <ol class="steps">
+    <li><span class="w">Vecka 1</span><h3>Kartläggning</h3><p>Vi går igenom er ICP, era vunna affärer, nuvarande stack och var säljarna lägger sin tid.</p></li>
+    <li><span class="w">Vecka 2–3</span><h3>Bygge</h3><p>Jag bygger första flödet: signaler, berikning, scoring och koppling till CRM.</p></li>
+    <li><span class="w">Vecka 4</span><h3>Lansering</h3><p>Flödet körs skarpt. Säljarna får konton med kontext och jag justerar efter deras feedback.</p></li>
+    <li><span class="w">Löpande</span><h3>Förbättring</h3><p>Jag mäter, testar nya signaler och budskap, och lär ert team att äga flödet själva.</p></li>
+  </ol>
+  <p class="prose" style="margin-top:28px;max-width:62ch">Tidsplanen ovan är typisk för ett första flöde. Större uppdrag delar jag upp i fler steg.</p>
+</div></section>
+
+<section class="band" style="background:var(--mist)"><div class="wrap split">
+  <div><h2>Verktygen jag jobbar i</h2><p class="prose" style="margin-top:14px">Jag är inte bunden till någon leverantör. Jag väljer det som passar er budget och det ni redan har.</p></div>
+  <div class="stack">
+    <span class="chip">Clay<small>berikning, flöden</small></span>
+    <span class="chip">n8n<small>automation</small></span>
+    <span class="chip">Make<small>automation</small></span>
+    <span class="chip">HubSpot<small>CRM</small></span>
+    <span class="chip">Salesforce<small>CRM</small></span>
+    <span class="chip">Pipedrive<small>CRM</small></span>
+    <span class="chip">Attio<small>CRM</small></span>
+    <span class="chip">Apollo<small>kontaktdata</small></span>
+    <span class="chip">HeyReach<small>LinkedIn</small></span>
+    <span class="chip">Instantly<small>e-post</small></span>
+    <span class="chip">Claude<small>AI</small></span>
+    <span class="chip">OpenAI<small>AI</small></span>
+  </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap split">
+  <h2>Vanliga frågor</h2>
+  <div>
+    <details open><summary>Behöver vi byta CRM eller köpa nya verktyg?</summary><p>Oftast inte. Jag börjar i det ni har och föreslår bara nya verktyg när de tydligt betalar sig. Licenserna ligger alltid på ert konto.</p></details>
+    <details><summary>Är det här bara massutskick med AI?</summary><p>Nej. Poängen är det motsatta: färre, bättre kontakter med en verklig anledning att höra av sig. Volym utan relevans skadar både svarsfrekvens och varumärke.</p></details>
+    <details><summary>Hur hanterar ni GDPR?</summary><p>Jag bygger för B2B och berättigat intresse, med dokumenterade datakällor, möjlighet att avregistrera sig och gallring av data som inte används. Jag går igenom upplägget med er innan något körs.</p></details>
+    <details><summary>Vad behöver vi själva bidra med?</summary><p>En person som äger säljprocessen, tillgång till CRM och några timmar i veckan under de första veckorna för feedback från säljarna.</p></details>
+    <details><summary>Kan du lära vårt team att göra det själva?</summary><p>Ja. Allt jag bygger dokumenteras, och jag erbjuder upplärning så att en person hos er kan ta över och vidareutveckla flödena.</p></details>
+  </div>
+</div></section>
+
+<section class="band contact" id="kontakt"><div class="wrap split">
+  <div>
+    <h2>Berätta vad ni säljer och till vem</h2>
+    <p class="prose" style="margin-top:16px">Ett första samtal tar 30 minuter. Vi går igenom hur ni hittar kunder i dag och var ett flöde skulle göra störst skillnad.</p>
+    <p class="prose" style="margin-top:16px">Mejla direkt: <span class="mail">hej@gtmengineer.se</span></p>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <label>Namn<input id="namn" name="namn" autocomplete="name" required></label>
+      <label>Företag<input id="foretag" name="foretag" autocomplete="organization" required></label>
+      <label>E-post<input id="epost" name="epost" type="email" autocomplete="email" required></label>
+      <label>Storlek på säljteam<select id="team" name="team"><option>1–3 säljare</option><option>4–10 säljare</option><option>11–30 säljare</option><option>Fler än 30</option></select></label>
+      <label class="full">Vad vill ni uppnå?<textarea id="mal" name="mal" placeholder="Till exempel fler möten med logistikbolag i Norden"></textarea></label>
+      <div class="full"><button class="btn" type="submit">Skicka</button></div>
+    </form>
+    <div id="ok" role="status"></div>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap">
+  <a class="logo" href="#top" style="color:#e8f5ee"><i aria-hidden="true"></i><span>gtmengineer<b style="color:#3fd18f">.se</b></span></a>
+  <span>Niklas, GTM engineer för svenska B2B-bolag</span>
+  <span>hej@gtmengineer.se</span>
+</div></footer>
+
+<script>
+{
+  const f=document.getElementById('f'),ok=document.getElementById('ok');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const n=document.getElementById('namn'),c=document.getElementById('foretag'),m=document.getElementById('epost');
+    const bad=[n,c,m].filter(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
+    [n,c,m].forEach(x=>x.style.borderColor=bad.includes(x)?'#ff6b6b':'');
+    if(bad.length){bad[0].focus();return}
+    const body=`Namn: ${n.value}\nFöretag: ${c.value}\nE-post: ${m.value}\nTeam: ${document.getElementById('team').value}\n\n${document.getElementById('mal').value}`;
+    ok.textContent='';
+    const p=document.createElement('p');p.textContent='Tack '+n.value.trim()+'! Formuläret är inte kopplat än, så kopiera texten nedan och mejla den till hej@gtmengineer.se.';
+    const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:14px Inter,sans-serif;margin:12px 0';pre.textContent=body;
+    const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Kopiera';
+    b.addEventListener('click',()=>{navigator.clipboard?.writeText(body).then(()=>b.textContent='Kopierat',()=>b.textContent='Markera och kopiera manuellt').catch?.(()=>{})});
+    ok.append(p,pre,b);ok.style.display='block';f.style.display='none';
+  });
+}
+</script>
+</body>
+</html>
