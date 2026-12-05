@@ -109,6 +109,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .contact .btn.li:hover{background:#004182;color:#fff}
 .btn.li svg{flex:none}
 @media(max-width:600px){.reach{grid-template-columns:minmax(0,1fr)}}
+.resa{background:light-dark(#f2ebe1,#14100c)}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px;align-items:start}
+@media(min-width:901px){.tlhead{position:sticky;top:96px}}
+.line{list-style:none;margin:0;padding:0;position:relative}
+.line li:not(:last-child)::after{content:"";position:absolute;left:calc(7.5em + 0px);top:20px;bottom:-12px;width:2px;background:light-dark(#d6c9b8,#3a3127)}
+.line li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 2.5em;padding:0 0 28px;position:relative}
+.line li:last-child{padding-bottom:0}
+.line li::before{content:"";position:absolute;left:calc(7.5em - 6px);top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid light-dark(#a8957f,#7d6a55)}
+.line li.now::before{background:var(--g);border-color:var(--g);box-shadow:0 0 0 5px color-mix(in srgb,var(--g) 25%,transparent)}
+.yr{font:700 28px/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;text-align:right;white-space:nowrap;padding-top:2px}
+.now .yr{color:var(--gd)}
+.line h3{font-size:19px;margin-bottom:4px}
+.line p{color:var(--mute);font-size:16px;max-width:56ch}
+@media(max-width:900px){.tl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.line li:not(:last-child)::after{left:5px;top:15px;bottom:-8px}.line li{grid-template-columns:minmax(0,1fr);padding-left:30px}.line li::before{left:-1px;top:4px}.yr{text-align:left;font-size:24px;margin-bottom:6px}}
 @media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
@@ -120,6 +135,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <a class="logo" href="#top"><i aria-hidden="true"></i><span>gtmengineer<b>.se</b></span></a>
   <ul>
     <li><a href="#om">Om mig</a></li>
+    <li><a href="#resa">Min resa</a></li>
     <li><a href="#bygger">Det jag gör</a></li>
     <li><a href="#process">Så jobbar jag</a></li>
     <li><a href="#kontakt">Kontakt</a></li>
@@ -151,6 +167,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <li><b>Mätbart</b>Möten och pipeline, inte antal skickade mejl.</li>
     </ul>
   </div>
+</div></section>
+
+<section class="band resa" id="resa"><div class="wrap tl">
+  <div class="tlhead">
+    <h2>Min resa</h2>
+    <p class="prose" style="margin-top:14px">Jag har byggt digitala system för marknad och sälj sedan 1999, långt innan någon kallade det SaaS eller GTM.</p>
+  </div>
+  <ol class="line">
+      <li><span class="yr">1999</span><div><h3>Undersökningar på nätet</h3><p>Byggde ett SaaS-system, innan ordet fanns, för att genomföra undersökningar på internet.</p></div></li>
+      <li><span class="yr">2000</span><div><h3>E-postmarknadsföring</h3><p>Tog fram ett SaaS-system för e-postmarknadsföring.</p></div></li>
+      <li><span class="yr">2002</span><div><h3>Egen webbyrå</h3><p>Startade en webbyrå.</p></div></li>
+      <li><span class="yr">2005</span><div><h3>Webbyrån såld</h3><p>Sålde webbyrån.</p></div></li>
+      <li><span class="yr">2007</span><div><h3>Golfresor i en varukorg</h3><p>Startade en golfresebyrå, den första där man kunde boka speltid och hotell i samma varukorg. Såld till Svenska Golfförbundet 2008.</p></div></li>
+      <li><span class="yr">2008</span><div><h3>Marketing automation</h3><p>Började jobba med marketing automation och drev ett konsultbolag inom området.</p></div></li>
+      <li><span class="yr">2017</span><div><h3>Utbildning</h3><p>Utvecklade Sveriges första och största utbildning till Marketing Automation Specialist.</p></div></li>
+      <li class="now"><span class="yr">I dag</span><div><h3>GTM engineer</h3><p>Bygger signalbaserade säljmotorer med data, automation och AI.</p></div></li>
+  </ol>
 </div></section>
 
 <section class="band" id="bygger" style="background:var(--mist)"><div class="wrap">
