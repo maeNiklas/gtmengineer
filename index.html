@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gtmengineer.se</title>
-<meta name="description" content="Niklas, GTM engineer. Jag bygger signalbaserade säljmotorer med data, automation och AI åt B2B-bolag.">
+<meta name="description" content="Niklas Gustavsson, GTM engineer. Jag bygger signalbaserade säljmotorer med data, automation och AI åt B2B-bolag.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -96,16 +96,8 @@ details p{color:var(--mute);margin-top:10px;max-width:68ch}
 .contact{background:#0b0b10;color:#e8f5ee}
 .contact h2{color:#fff}
 .contact .prose{color:#b5c2bb}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#b5c2bb}
-label.full,.full{grid-column:1/-1}
-input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid #34423a;background:#121a16;color:#fff;min-height:46px}
-textarea{min-height:110px;resize:vertical}
-input:focus,select:focus,textarea:focus{border-color:var(--g);outline:none}
 .contact .btn{background:var(--g);color:#04140b}
 .contact .btn:hover{background:#b8f5d0}
-#ok{display:none;background:#0f2a1e;border:1px solid var(--g);border-radius:12px;padding:16px;color:#d6f5e4}
-.mail{font-weight:600;color:#b8f5d0}
 footer{border-top:1px solid #1f2a24;background:#0b0b10;color:#8fa198;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
 .about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px 64px;align-items:start}
@@ -115,10 +107,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .ways{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ways li{border-top:3px solid var(--g);padding-top:12px;color:var(--mute);font-size:15px}
 .ways b{display:block;color:var(--ink);font:500 18px "Space Grotesk",sans-serif;margin-bottom:4px}
+.mono img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.reach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 48px;align-items:center}
+.me{width:clamp(120px,16vw,180px);aspect-ratio:1;border-radius:50%;background:var(--g);display:grid;place-items:center;overflow:hidden;position:relative;border:4px solid #00a862}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me.none img{display:none}
+.me span{font:700 64px "Space Grotesk",sans-serif;color:#b8f5d0}
+.btn.li{gap:10px;background:#0a66c2;color:#fff}
+.contact .btn.li:hover{background:#004182;color:#fff}
+.btn.li svg{flex:none}
+@media(max-width:600px){.reach{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.mono{max-width:220px}}
 @media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-template-columns:repeat(3,minmax(0,1fr))}.track::before,.pulse{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
-@media(max-width:600px){nav ul{margin-left:0;width:100%;gap:2px 16px}.track,.grid3,form{grid-template-columns:minmax(0,1fr)}.st{flex-direction:row;align-items:flex-start}.st .dot{width:44px;height:44px;flex:none;font-size:13px;border-radius:12px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
+@media(max-width:600px){nav ul{margin-left:0;width:100%;gap:2px 16px}.track,.grid3{grid-template-columns:minmax(0,1fr)}.st{flex-direction:row;align-items:flex-start}.st .dot{width:44px;height:44px;flex:none;font-size:13px;border-radius:12px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -136,7 +138,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <h1>Hej, jag är Niklas. Jag bygger säljmotorer.</h1>
   <div>
     <p class="lead">Jag är GTM engineer. Jag kopplar ihop data, signaler, AI och ert CRM till ett flöde som hittar rätt bolag i rätt läge och ger era säljare något vettigt att säga.</p>
-    <div class="cta"><a class="btn" href="#kontakt">Boka ett samtal med mig</a><a class="btn ghost" href="#om">Mer om mig</a></div>
+    <div class="cta"><a class="btn" href="https://www.linkedin.com/in/niklas-gustavsson/" target="_blank" rel="noopener">Kontakta mig på LinkedIn</a><a class="btn ghost" href="#om">Mer om mig</a></div>
   </div>
 </div></header>
 
@@ -153,11 +155,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </div></section>
 
 <section class="band" id="om"><div class="wrap about">
-  <div class="mono" aria-hidden="true"><span>N</span></div>
+  <div class="mono"><img src="niklas.jpg" alt="Niklas Gustavsson" onerror="this.remove()"><span aria-hidden="true">N</span></div>
   <div>
     <h2>Om mig</h2>
     <div class="prose" style="margin-top:16px">
-      <p><strong>Jag heter Niklas och jobbar som GTM engineer.</strong> Jag hjälper B2B-bolag att sluta jaga kalla listor och i stället bygga ett system som visar vilka bolag som är värda att ringa i dag, och varför.</p>
+      <p><strong>Jag heter Niklas Gustavsson och jobbar som GTM engineer.</strong> Jag hjälper B2B-bolag att sluta jaga kalla listor och i stället bygga ett system som visar vilka bolag som är värda att ringa i dag, och varför.</p>
       <p><strong>Vad gör en GTM engineer?</strong> GTM står för go-to-market. Jag bygger maskineriet bakom försäljningen: datakällor, berikning, lead scoring, automatiserade flöden och AI som skriver utkast. Det kräver någon som förstår både sälj och teknik.</p>
       <p>Jag jobbar nära säljare och säljchefer. Ett flöde är bara bra om säljarna faktiskt använder det, så jag bygger det tillsammans med dem och lämnar över något ert team förstår och kan äga.</p>
     </div>
@@ -210,49 +212,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </div></section>
 
-<section class="band contact" id="kontakt"><div class="wrap split">
+<section class="band contact" id="kontakt"><div class="wrap reach">
+  <div class="me"><img src="niklas.jpg" alt="" onerror="this.parentNode.classList.add('none')"><span aria-hidden="true">N</span></div>
   <div>
     <h2>Ska vi bygga er säljmotor?</h2>
-    <p class="prose" style="margin-top:16px">Hör av dig så tar vi ett första samtal på 30 minuter. Vi går igenom hur ni hittar kunder i dag och var ett flöde skulle göra störst skillnad.</p>
-    <p class="prose" style="margin-top:16px">Mejla direkt: <span class="mail">hej@gtmengineer.se</span></p>
-  </div>
-  <div>
-    <form id="f" novalidate>
-      <label>Namn<input id="namn" name="namn" autocomplete="name" required></label>
-      <label>Företag<input id="foretag" name="foretag" autocomplete="organization" required></label>
-      <label>E-post<input id="epost" name="epost" type="email" autocomplete="email" required></label>
-      <label>Storlek på säljteam<select id="team" name="team"><option>1–3 säljare</option><option>4–10 säljare</option><option>11–30 säljare</option><option>Fler än 30</option></select></label>
-      <label class="full">Vad vill ni uppnå?<textarea id="mal" name="mal" placeholder="Till exempel fler möten med logistikbolag i Norden"></textarea></label>
-      <div class="full"><button class="btn" type="submit">Skicka</button></div>
-    </form>
-    <div id="ok" role="status"></div>
+    <p class="prose" style="margin-top:16px;max-width:52ch">Skicka ett meddelande till mig på LinkedIn, berätta kort vad ni säljer och till vem, så bokar vi ett första samtal på 30 minuter.</p>
+    <div class="cta" style="margin-top:24px"><a class="btn li" href="https://www.linkedin.com/in/niklas-gustavsson/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.64 4.76 6.08V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>Kontakta mig på LinkedIn</a></div>
+    <p class="prose" style="margin-top:14px;font-size:15px">linkedin.com/in/niklas-gustavsson</p>
   </div>
 </div></section>
 
 <footer class="band" style="padding-block:28px"><div class="wrap">
   <a class="logo" href="#top" style="color:#e8f5ee"><i aria-hidden="true"></i><span>gtmengineer<b style="color:#3fd18f">.se</b></span></a>
-  <span>Niklas, GTM engineer för svenska B2B-bolag</span>
-  <span>hej@gtmengineer.se</span>
+  <span>Niklas Gustavsson, GTM engineer</span>
+  <a href="https://www.linkedin.com/in/niklas-gustavsson/" target="_blank" rel="noopener" style="color:#b8f5d0">LinkedIn</a>
 </div></footer>
 
-<script>
-{
-  const f=document.getElementById('f'),ok=document.getElementById('ok');
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    const n=document.getElementById('namn'),c=document.getElementById('foretag'),m=document.getElementById('epost');
-    const bad=[n,c,m].filter(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
-    [n,c,m].forEach(x=>x.style.borderColor=bad.includes(x)?'#ff6b6b':'');
-    if(bad.length){bad[0].focus();return}
-    const body=`Namn: ${n.value}\nFöretag: ${c.value}\nE-post: ${m.value}\nTeam: ${document.getElementById('team').value}\n\n${document.getElementById('mal').value}`;
-    ok.textContent='';
-    const p=document.createElement('p');p.textContent='Tack '+n.value.trim()+'! Formuläret är inte kopplat än, så kopiera texten nedan och mejla den till hej@gtmengineer.se.';
-    const pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font:14px Inter,sans-serif;margin:12px 0';pre.textContent=body;
-    const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Kopiera';
-    b.addEventListener('click',()=>{navigator.clipboard?.writeText(body).then(()=>b.textContent='Kopierat',()=>b.textContent='Markera och kopiera manuellt').catch?.(()=>{})});
-    ok.append(p,pre,b);ok.style.display='block';f.style.display='none';
-  });
-}
-</script>
 </body>
 </html>
