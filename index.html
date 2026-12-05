@@ -41,6 +41,18 @@ nav ul a:hover{color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
 :focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.photo{position:relative;background:#c9b9a5;min-height:clamp(520px,52vw,760px);display:flex;align-items:center;overflow:hidden}
+.photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.ptext{position:relative;width:100%;padding:56px max(5vw,16px)}
+.copy{max-width:min(46%,560px);color:#14110e}
+.copy h1{color:#14110e;max-width:12ch}
+.copy .lead{color:#3a332c;margin:20px 0 26px;font-size:18px;max-width:40ch}
+.copy .btn{background:#14110e;color:#fff}
+.copy .btn:hover{background:#007a47}
+.copy .btn.ghost{background:transparent;color:#14110e;border-color:#14110e}
+.copy .btn.ghost:hover{background:#14110e;color:#fff}
+@media(min-width:601px) and (max-width:900px){.copy{max-width:52%}.copy h1{font-size:36px}.photo .ph{object-position:78% 30%}}
+@media(max-width:600px){.photo{display:block;min-height:0;background:#cdbda9}.photo .ph{position:relative;display:block;height:auto;aspect-ratio:4/3;object-position:74% 18%}.ptext{padding:28px 16px 36px}.copy{max-width:none}}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
 .hero .lead{font-size:18px;color:var(--mute);max-width:46ch;margin-bottom:20px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -100,14 +112,10 @@ details p{color:var(--mute);margin-top:10px;max-width:68ch}
 .contact .btn:hover{background:#b8f5d0}
 footer{border-top:1px solid #1f2a24;background:#0b0b10;color:#8fa198;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
-.about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px 64px;align-items:start}
-.mono{aspect-ratio:1;border-radius:28px;background:var(--g);display:grid;place-items:center;position:relative;overflow:hidden}
-.mono::after{content:"";position:absolute;inset:auto -20% -35% -20%;height:70%;background:#0b0b10;border-radius:50% 50% 0 0}
-.mono span{font:700 clamp(96px,14vw,180px)/1 "Space Grotesk",sans-serif;color:#b8f5d0;position:relative;z-index:1;margin-top:-18%}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px;align-items:start}
 .ways{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ways li{border-top:3px solid var(--g);padding-top:12px;color:var(--mute);font-size:15px}
 .ways b{display:block;color:var(--ink);font:500 18px "Space Grotesk",sans-serif;margin-bottom:4px}
-.mono img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 .reach{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 48px;align-items:center}
 .me{width:clamp(120px,16vw,180px);aspect-ratio:1;border-radius:50%;background:var(--g);display:grid;place-items:center;overflow:hidden;position:relative;border:4px solid #00a862}
 .me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -117,7 +125,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .contact .btn.li:hover{background:#004182;color:#fff}
 .btn.li svg{flex:none}
 @media(max-width:600px){.reach{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.mono{max-width:220px}}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ways{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.track{grid-template-columns:repeat(3,minmax(0,1fr))}.track::before,.pulse{display:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
 @media(max-width:600px){nav ul{margin-left:0;width:100%;gap:2px 16px}.track,.grid3{grid-template-columns:minmax(0,1fr)}.st{flex-direction:row;align-items:flex-start}.st .dot{width:44px;height:44px;flex:none;font-size:13px;border-radius:12px}.steps{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:8px 6px}td:first-child{white-space:normal}}
@@ -134,13 +142,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </ul>
 </div></nav>
 
-<header class="band" id="top"><div class="wrap hero">
-  <h1>Hej, jag är Niklas. Jag bygger säljmotorer.</h1>
-  <div>
-    <p class="lead">Jag är GTM engineer. Jag kopplar ihop data, signaler, AI och ert CRM till ett flöde som hittar rätt bolag i rätt läge och ger era säljare något vettigt att säga.</p>
-    <div class="cta"><a class="btn" href="https://www.linkedin.com/in/niklas-gustavsson/" target="_blank" rel="noopener">Kontakta mig på LinkedIn</a><a class="btn ghost" href="#om">Mer om mig</a></div>
+<header class="photo" id="top">
+  <img class="ph" src="hero.jpg" alt="Niklas Gustavsson lutad mot ett träbord i ett ljust rum" width="1672" height="941">
+  <div class="wrap ptext">
+    <div class="copy">
+      <h1>Hej, jag är Niklas. Jag bygger säljmotorer.</h1>
+      <p class="lead">Jag är GTM engineer. Jag kopplar ihop data, signaler, AI och ert CRM till ett flöde som hittar rätt bolag i rätt läge och ger era säljare något vettigt att säga.</p>
+      <div class="cta"><a class="btn" href="https://www.linkedin.com/in/niklas-gustavsson/" target="_blank" rel="noopener">Kontakta mig på LinkedIn</a><a class="btn ghost" href="#om">Mer om mig</a></div>
+    </div>
   </div>
-</div></header>
+</header>
 
 <section class="engine" aria-label="Exempel på ett GTM-flöde"><div class="wrap">
   <div class="track">
@@ -155,9 +166,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </div></section>
 
 <section class="band" id="om"><div class="wrap about">
-  <div class="mono"><img src="niklas.jpg" alt="Niklas Gustavsson" onerror="this.remove()"><span aria-hidden="true">N</span></div>
+  <h2>Om mig</h2>
   <div>
-    <h2>Om mig</h2>
     <div class="prose" style="margin-top:16px">
       <p><strong>Jag heter Niklas Gustavsson och jobbar som GTM engineer.</strong> Jag hjälper B2B-bolag att sluta jaga kalla listor och i stället bygga ett system som visar vilka bolag som är värda att ringa i dag, och varför.</p>
       <p><strong>Vad gör en GTM engineer?</strong> GTM står för go-to-market. Jag bygger maskineriet bakom försäljningen: datakällor, berikning, lead scoring, automatiserade flöden och AI som skriver utkast. Det kräver någon som förstår både sälj och teknik.</p>
@@ -213,7 +223,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </div></section>
 
 <section class="band contact" id="kontakt"><div class="wrap reach">
-  <div class="me"><img src="niklas.jpg" alt="" onerror="this.parentNode.classList.add('none')"><span aria-hidden="true">N</span></div>
+  <div class="me"><img src="niklas.jpg" alt="Niklas Gustavsson" onerror="this.parentNode.classList.add('none')"><span aria-hidden="true">N</span></div>
   <div>
     <h2>Ska vi bygga er säljmotor?</h2>
     <p class="prose" style="margin-top:16px;max-width:52ch">Skicka ett meddelande till mig på LinkedIn, berätta kort vad ni säljer och till vem, så bokar vi ett första samtal på 30 minuter.</p>
