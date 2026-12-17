@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gtmengineer.se</title>
-<meta name="description" content="Niklas Gustavsson, GTM engineer. Mitt 2026 i Clay i siffror: 328 aktiva dagar, 350 333 rader och 272 628 AI-datapunkter.">
+<meta name="description" content="Niklas Gustavsson, GTM engineer. Mitt 2026 i Clay i siffror: 328 aktiva dagar, 350 333 rader, 272 628 AI-datapunkter och 36 lärdomar om GTM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -80,9 +80,27 @@ a{color:inherit}
 .face img{width:84px;height:84px;border-radius:50%;object-fit:cover;aspect-ratio:1;border:3px solid var(--dot)}
 .face b{display:block;font:700 20px "Space Grotesk",sans-serif}
 .face span{font-size:14px;opacity:.85}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;max-width:380px}
+.areas button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:9px;padding:7px 0;border-top:1px solid var(--line)}
+.areas button b{font:700 clamp(22px,2vw,30px)/1 "Space Grotesk",sans-serif;color:var(--ac);letter-spacing:-.02em}
+.areas button span{font-size:14px;opacity:.85}
+.areas button:hover span,.areas button:focus-visible span{opacity:1;text-decoration:underline}
+.nodes{position:absolute;inset:0;pointer-events:none}
+.nodes button{pointer-events:auto;position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--ac);background:#0b1222;color:#fff;font:600 12.5px Inter,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(11,18,34,.7),0 0 14px -2px var(--ac);transition:transform .2s,background .2s}
+.nodes button:hover{transform:scale(1.15)}
+.nodes button[aria-pressed=true]{background:var(--ac);color:#0b1222;transform:scale(1.25);box-shadow:0 0 0 4px rgba(11,18,34,.6),0 0 26px 4px var(--ac)}
+.hub{position:absolute;display:grid;place-content:center;text-align:center;border-radius:50%;background:radial-gradient(#0b1222 60%,transparent 72%);pointer-events:none}
+.hub small{font:600 10.5px "Space Grotesk",sans-serif;letter-spacing:.2em;opacity:.6}
+.hub b{font:900 clamp(44px,5vw,72px)/.95 Doto,monospace;font-variation-settings:"ROND" 100}
+.hub span{font-size:14px;opacity:.8}
+.ltag{font:600 12px "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
+.lnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font-size:13.5px;opacity:.9}
+.lnav button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--wline);display:grid;place-items:center;font-size:18px}
+.lnav button:hover{border-color:var(--ac);color:var(--ac)}
+#lardomar .win{--dot:var(--ac)}
 footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.m{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.c.r{grid-row:1;grid-column:2}.fig{height:420px}.stats{align-items:flex-start;text-align:left}.cols{min-height:0}}
-@media(max-width:640px){.top{grid-template-columns:auto 1fr;padding:0 16px}.top .yr{display:none}.dots{justify-self:end}.dots a{width:18px}.dots a::before{width:9px;height:9px}.cols{grid-template-columns:minmax(0,1fr)}.c.r{grid-column:1;grid-row:3}.m{grid-row:2;padding:12px 8px}.fig{height:340px}.c{padding:32px 16px}.stats{flex-direction:row;flex-wrap:wrap;gap:16px 28px}.src.end{align-self:flex-start;text-align:left}}
+@media(max-width:640px){.nodes button{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:10.5px}.hub b{font-size:40px}.top{grid-template-columns:auto 1fr;padding:0 16px}.top .yr{display:none}.dots{justify-self:end}.dots a{width:18px}.dots a::before{width:9px;height:9px}.cols{grid-template-columns:minmax(0,1fr)}.c.r{grid-column:1;grid-row:3}.m{grid-row:2;padding:12px 8px}.fig{height:340px}.c{padding:32px 16px}.stats{flex-direction:row;flex-wrap:wrap;gap:16px 28px}.src.end{align-self:flex-start;text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.dots a::before{transition:none}}
 </style>
 </head>
@@ -237,6 +255,30 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
   </div>
 </section>
 
+<section class="scr dk" id="lardomar" data-name="36 lärdomar" style="--bg:#0a1020;--dot:#9fe8ff;--ink:#eef3fb;--ac:#2fe0c8">
+  <div class="cols">
+    <div class="c l">
+      <div class="big">36</div>
+      <h2>lärdomar från 2026</h2>
+      <p class="lead">Ett år som GTM engineer, summerat i 36 lärdomar inom sex områden.</p>
+      <div class="areas" id="areas"></div>
+      <p class="src">Hämtat ur 1&nbsp;186 källposter: 437 poster i Notion och 749 mötessammanfattningar i Fireflies.</p>
+    </div>
+    <div class="c m"><div class="fig"><canvas data-shape="wheel" aria-label="Prickhjul med sex områden och 36 lärdomar"></canvas><div class="hub" id="hub"><small>MINA</small><b>36</b><span>lärdomar</span></div><div class="nodes" id="nodes"></div></div><p class="hint">Klicka på ett nummer. Dra muspekaren genom hjulet.</p></div>
+    <div class="c r">
+      <div class="win" aria-live="polite">
+        <div class="bar"><i></i><i></i><i></i><span id="lfile">lardom-07.md</span></div>
+        <div class="wb">
+          <p class="ltag" id="ltag"></p>
+          <h3 id="ltitle"></h3>
+          <p id="ltext"></p>
+          <div class="lnav"><button id="lprev" aria-label="Föregående lärdom">&larr;</button><span id="lpos"></span><button id="lnext" aria-label="Nästa lärdom">&rarr;</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="scr" id="resa" data-name="Min resa" style="--bg:#efe5d1;--dot:#e2531a;--ink:#1c1712">
   <div class="cols">
     <div class="c l">
@@ -316,7 +358,9 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
     spiral:null,
     hej(c,W,H){const f=Math.min(W*.42,H*.6);c.font=`700 ${f}px "Space Grotesk",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('Hej!',W/2,H/2)}
   };
+  const wgeo=(W,H)=>{const R=Math.min(W,H)*.48;return{cx:W/2,cy:H/2,R,r0:R*.3,tw:.55,a0:-Math.PI*5/6}};
   const direct={
+    wheel(W,H,st){const g=wgeo(W,H),p=[],r=seed(5),S=Math.PI/3;for(let rr=g.r0+st*.8;rr<g.R;rr+=st*.9){const n=Math.round(2*Math.PI*rr/(st*.95));for(let i=0;i<n;i++){const a=i/n*Math.PI*2+(r()-.5)*.02,ra=rr+(r()-.5)*st*.5,u=(ra-g.r0)/(g.R-g.r0),q=((a-g.tw*u-g.a0)%(2*Math.PI)+4*Math.PI)%(2*Math.PI),k=Math.floor(q/S),fr=q/S-k;if(Math.min(fr,1-fr)*S*ra<st*.4)continue;const v=r();p.push({x:g.cx+ra*Math.cos(a),y:g.cy+ra*Math.sin(a),s:v>.95?1.3:.12+.75*v*v*v,c:k})}}return p},
     ring(W,H,st){const p=[],R=Math.min(W,H)*.46,cx=W/2,cy=H/2,N=Math.round(2*Math.PI*R/(st*1.15));for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2;const fade=a>-Math.PI*.95&&a<-Math.PI*.55;for(let k=0;k<6;k++){const r=R*(.58+k*.08);p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),s:fade?.25:.55+k*.08})}}return p},
     spiral(W,H,st){const p=[],cx=W/2,cy=H/2,R=Math.min(W,H)*.47;let t=0;while(true){const r=R*.08+t*st*.3;if(r>R)break;p.push({x:cx+r*Math.cos(t),y:cy+r*Math.sin(t),s:.35+.65*r/R});t+=st*1.05/Math.max(r,8)}const yrs=12;for(let i=0;i<yrs;i++){const tt=(i+1)/yrs,r=R*.08+tt*(R*.92),a=(r-R*.08)/(st*.3);p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),s:1.6})}return p}
   };
@@ -327,14 +371,64 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
     const f={cv,ctx:cv.getContext('2d'),pts:[],on:false,mx:-1e4,my:-1e4,W:0,H:0,st:9,col:'#000',started:false};
     f.build=()=>{const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;const dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;f.ctx.setTransform(dpr,0,0,dpr,0,0);f.W=W;f.H=H;f.st=W<420?7:9;
       const k=cv.dataset.shape;const tg=direct[k]?direct[k](W,H,f.st):sample(shapes[k],W,H,f.st);const r=seed(11);
-      f.pts=tg.map(t=>{const old=reduce?null:{x:W/2+(r()-.5)*W*1.4,y:H/2+(r()-.5)*H*1.4};return{tx:t.x,ty:t.y,x:old?old.x:t.x,y:old?old.y:t.y,vx:0,vy:0,s:t.s,ph:r()*6.28}});
-      f.col=getComputedStyle(cv.closest('.scr')).getPropertyValue('--dot').trim();if(reduce)f.draw(0)};
-    f.draw=time=>{const c=f.ctx,b=f.st*.44;c.clearRect(0,0,f.W,f.H);c.fillStyle=f.col;c.beginPath();for(const p of f.pts){const r=b*(.4+.6*Math.min(p.s,1))*(p.s>1.2?1.5:1);c.moveTo(p.x+r,p.y);c.arc(p.x,p.y,r,0,6.283)}c.fill()};
+      f.pts=tg.map(t=>{const old=reduce?null:{x:W/2+(r()-.5)*W*1.4,y:H/2+(r()-.5)*H*1.4};return{c:t.c||0,tx:t.x,ty:t.y,x:old?old.x:t.x,y:old?old.y:t.y,vx:0,vy:0,s:t.s,ph:r()*6.28}});
+      f.col=getComputedStyle(cv.closest('.scr')).getPropertyValue('--dot').trim();f.after&&f.after();if(reduce)f.draw(0)};
+    f.draw=time=>{const c=f.ctx,b=f.st*.44;c.clearRect(0,0,f.W,f.H);const pal=f.pal||[f.col];pal.forEach((col,ci)=>{c.fillStyle=col;c.beginPath();for(const p of f.pts){if(f.pal&&p.c!==ci)continue;const r=b*(.4+.6*Math.min(p.s,1))*(p.s>1.2?1.5:1);c.moveTo(p.x+r,p.y);c.arc(p.x,p.y,r,0,6.283)}c.fill()})};
     f.step=time=>{const R=Math.max(70,f.W*.12),R2=R*R;for(const p of f.pts){const wx=p.tx+Math.sin(time*.0012+p.ph)*.8,wy=p.ty+Math.cos(time*.001+p.ph)*.8;p.vx+=(wx-p.x)*.06;p.vy+=(wy-p.y)*.06;const dx=p.x-f.mx,dy=p.y-f.my,d2=dx*dx+dy*dy;if(d2<R2&&d2>.01){const d=Math.sqrt(d2),k=(1-d/R)*5.5;p.vx+=dx/d*k;p.vy+=dy/d*k}p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy}f.draw(time)};
-    if(!reduce){cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();f.mx=e.clientX-r.left;f.my=e.clientY-r.top});cv.addEventListener('pointerleave',()=>{f.mx=f.my=-1e4})}
+    if(!reduce){const hit=cv.parentElement;hit.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();f.mx=e.clientX-r.left;f.my=e.clientY-r.top});hit.addEventListener('pointerleave',()=>{f.mx=f.my=-1e4})}
     const ro=new ResizeObserver(()=>f.build());ro.observe(cv);
     figs.push(f);
   }
+
+  // 36 lärdomar
+  const AREAS=[['Målgrupp','#5aa9ff',643],['Signaler','#2fe0c8',514],['Data & Clay','#b5e655',929],['AI & flöden','#ffb054',899],['Dialog','#ff6fae',839],['Arbetssätt','#a98bff',728]];
+  const L=[
+['ICP är ett beslut, inte en beskrivning','Om alla passar in passar ingen. En bra ICP säger lika tydligt vilka ni ska välja bort.'],
+['Börja med kunderna ni redan har vunnit','De bästa kunderna har gemensamma drag som sällan står i CRM:et. Berika dem först, så syns mönstret.'],
+['Bransch är för grovt','Två bolag med samma branschkod kan ha helt olika problem. Affärsmodell, tillväxt och teknik säger mer.'],
+['Köpgruppen är större än kontakten','Bakom varje affär står ofta fem till sju personer. Kartlägg rollerna, inte bara titlarna.'],
+['Färre konton, djupare research','Hundra välresearchade konton slår tiotusen namn i en lista.'],
+['Listan ska leva','En statisk lista är gammal dagen efter. Låt den uppdateras när bolagen förändras.'],
+['Är ett potthål en köpsignal?','Ja, om du säljer vägunderhåll. De bästa signalerna är ofta lokala och branschspecifika, inte de som alla andra bevakar.'],
+['Timing slår budskap','Rätt mejl vid fel tidpunkt är fel mejl. En ny säljchef, ny finansiering eller ett nytt kontor öppnar dörrar.'],
+['En signal är en hypotes','Testa vilka signaler som faktiskt leder till möten, och sluta bevaka resten.'],
+['Kombinera svaga signaler','En jobbannons säger lite. En jobbannons, en ny chef och ett teknikbyte samma kvartal säger mycket.'],
+['Jobbannonser är öppna prioriteringslistor','Det ett bolag rekryterar till berättar vad som är viktigt för dem just nu.'],
+['Signalen ska nå säljaren samma dag','En signal som ligger en vecka i ett kalkylark har tappat sitt värde.'],
+['Waterfall slår en enda källa','Ingen leverantör har allt. Fråga flera i tur och ordning, så träffar du oftare och betalar mindre.'],
+['Kör på tio rader först','Testa varje kolumn på ett litet urval innan hela tabellen körs. Det sparar både krediter och nerver.'],
+['Ren data är en process','Dubbletter och gamla titlar kommer tillbaka. Bygg in tvätten i flödet i stället för att göra den en gång.'],
+['CRM:et är facit','Clay är verkstaden, CRM:et är där sanningen bor. Skriv tillbaka det som säljarna behöver.'],
+['Varje kolumn ska ha ett syfte','Om ingen kan säga varför fältet finns ska det bort.'],
+['Krediter är en budget','Berika bara de konton som har klarat filtret. Ordningen i tabellen avgör kostnaden.'],
+['AI gör researchen, människan gör affären','Låt agenterna läsa och sammanfatta. Låt säljaren ringa.'],
+['Prompten är en arbetsbeskrivning','Var lika tydlig som mot en ny kollega: mål, källor, format och vad som räknas som okänt.'],
+['Be AI säga ”vet inte”','Ett tomt fält är bättre än en säker gissning som hamnar i ett mejl.'],
+['Strukturerade svar först','Be om fält och kategorier, inte fritext. Då går resultatet att filtrera, poängsätta och automatisera.'],
+['Automatisera det tråkiga först','Det som görs för hand varje vecka är den bästa kandidaten.'],
+['Ett flöde utan bevakning går sönder','Bygg in larm och stickprov från första dagen.'],
+['Personligt är inte samma sak som relevant','Att nämna någons hund är personligt. Att nämna deras problem är relevant.'],
+['Skriv om dem, inte om er','Första meningen ska handla om mottagarens situation.'],
+['Kortare mejl får fler svar','Fem meningar och en enkel fråga räcker oftast.'],
+['Kanalen är en del av budskapet','Vissa svarar på LinkedIn, andra i telefon. Låt data styra kanalvalet.'],
+['Ett nej är också data','Varför någon tackar nej säger mer om målgruppen än tio öppnade mejl.'],
+['Säljaren ska kunna stå för varje ord','Godkänn innan något skickas. Ett automatiskt mejl skickas ändå i någons namn.'],
+['Börja i problemet, inte i verktyget','Fråga vad säljarna behöver innan något byggs.'],
+['Bygg litet och visa snabbt','Ett fungerande flöde på en vecka slår en perfekt plan på tre månader.'],
+['Mät möten, inte aktivitet','Antal skickade mejl är inget mål. Bokade möten och affärer är det.'],
+['Dokumentera medan du bygger','Den som tar över flödet om ett halvår är ofta du själv.'],
+['Marknad och sälj i samma flöde','GTM engineering binder ihop teamen. Det ska inte bli ännu ett eget stuprör.'],
+['Det som var sant i januari är inte sant i december','Testa, mät och justera hela tiden. Verktygen och köparna ändras snabbt.']];
+  const nodes=document.getElementById('nodes'),hub=document.getElementById('hub'),pad=n=>String(n).padStart(2,'0');
+  const SLOTS=[[.16,.28],[.3,.72],[.47,.36],[.62,.76],[.78,.3],[.9,.7]];
+  const btns=L.map((l,i)=>{const b=document.createElement('button'),a=AREAS[i/6|0];b.textContent=pad(i+1);b.style.setProperty('--ac',a[1]);b.setAttribute('aria-label',`Lärdom ${pad(i+1)}: ${l[0]}`);b.onclick=()=>show(i);nodes.appendChild(b);return b});
+  document.getElementById('areas').innerHTML=AREAS.map((a,k)=>`<button data-k="${k}" style="--ac:${a[1]}"><b>${a[2]}</b><span>${a[0]}</span></button>`).join('');
+  document.querySelectorAll('#areas button').forEach(b=>b.onclick=()=>show(b.dataset.k*6));
+  const $=id=>document.getElementById(id),lsec=$('lardomar');let cur=6;
+  function show(i){cur=(i+36)%36;const a=AREAS[cur/6|0],l=L[cur];lsec.style.setProperty('--ac',a[1]);$('lfile').textContent=`lardom-${pad(cur+1)}.md`;$('ltag').textContent=`${pad(cur+1)}  /  ${a[0]}`;$('ltitle').textContent=l[0];$('ltext').textContent=l[1];$('lpos').textContent=`${cur+1} av 36`;btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===cur))}
+  $('lprev').onclick=()=>show(cur-1);$('lnext').onclick=()=>show(cur+1);show(6);
+  const wf=figs.find(f=>f.cv.dataset.shape==='wheel');
+  if(wf){wf.pal=AREAS.map(a=>a[1]);wf.after=()=>{const g=wgeo(wf.W,wf.H);btns.forEach((b,i)=>{const k=i/6|0,[u,fr]=SLOTS[i%6],r=g.r0+u*(g.R-g.r0)*.92+(g.R-g.r0)*.04,a=g.a0+(k+fr)*Math.PI/3+g.tw*(r-g.r0)/(g.R-g.r0);b.style.left=(g.cx+r*Math.cos(a))+'px';b.style.top=(g.cy+r*Math.sin(a))+'px'});const d=g.r0*1.9;Object.assign(hub.style,{width:d+'px',height:d+'px',left:(g.cx-d/2)+'px',top:(g.cy-d/2)+'px'})};wf.build()}
   if(!reduce){
     const vis=new IntersectionObserver(es=>{for(const e of es){const f=figs.find(g=>g.cv===e.target);if(f)f.on=e.isIntersecting}},{rootMargin:'100px'});
     figs.forEach(f=>vis.observe(f.cv));
