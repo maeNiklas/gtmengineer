@@ -103,7 +103,7 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
         <div class="bar"><i></i><i></i><i></i><span>niklas.md</span></div>
         <div class="wb">
           <img src="hero.jpg" alt="Niklas Gustavsson lutad mot ett träbord">
-          <p>Hej! Jag har byggt system för marknad och sälj sedan 1999. I dag är Clay min plattform, och 2027 startar jag Setpoynte.</p>
+          <p>Hej! Jag har byggt system för marknad och sälj sedan 1999. I dag är Clay min plattform för GTM engineering.</p>
           <a class="btn" href="https://www.linkedin.com/in/niklas-gustavsson/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.64 4.76 6.08V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>Kontakta mig på LinkedIn</a>
         </div>
       </div>
@@ -261,8 +261,7 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
             <li><b>2019</b><span>Gav ut en bok om marketing automation.</span></li>
             <li><b>2021</b><span>Utvecklade en utbildning åt IHM där man blir Customer Data Developer.</span></li>
             <li><b>2022</b><span>Sålde konsultdelen inom marketing automation och CDP av Mindwile till Nexer.</span></li>
-            <li><b>2023</b><span>Började arbeta med Clay som GTM-plattform i Sveriges första Clay&#8209;byrå.</span></li>
-            <li class="now"><b>2027</b><span>Startar Setpoynte, Sveriges första renodlade konsultbyrå för GTM engineering.</span></li>
+            <li class="now"><b>2023</b><span>Började arbeta med Clay som GTM-plattform i Sveriges första Clay&#8209;byrå.</span></li>
           </ol>
         </div>
       </div>
@@ -282,7 +281,7 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
       <div class="win">
         <div class="bar"><i></i><i></i><i></i><span>kontakt.md</span></div>
         <div class="wb">
-          <div class="face"><img src="niklas.jpg" alt="Niklas Gustavsson"><div><b>Niklas Gustavsson</b><span>GTM engineer. Startar Setpoynte 2027.</span></div></div>
+          <div class="face"><img src="niklas.jpg" alt="Niklas Gustavsson"><div><b>Niklas Gustavsson</b><span>GTM engineer som bygger säljmotorer i Clay.</span></div></div>
           <p>Bäst når du mig via LinkedIn:<br><strong>linkedin.com/in/niklas-gustavsson</strong></p>
         </div>
       </div>
@@ -319,7 +318,7 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
   };
   const direct={
     ring(W,H,st){const p=[],R=Math.min(W,H)*.46,cx=W/2,cy=H/2,N=Math.round(2*Math.PI*R/(st*1.15));for(let i=0;i<N;i++){const a=i/N*Math.PI*2-Math.PI/2;const fade=a>-Math.PI*.95&&a<-Math.PI*.55;for(let k=0;k<6;k++){const r=R*(.58+k*.08);p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),s:fade?.25:.55+k*.08})}}return p},
-    spiral(W,H,st){const p=[],cx=W/2,cy=H/2,R=Math.min(W,H)*.47;let t=0;while(true){const r=R*.08+t*st*.3;if(r>R)break;p.push({x:cx+r*Math.cos(t),y:cy+r*Math.sin(t),s:.35+.65*r/R});t+=st*1.05/Math.max(r,8)}const yrs=13;for(let i=0;i<yrs;i++){const tt=(i+1)/yrs,r=R*.08+tt*(R*.92),a=(r-R*.08)/(st*.3);p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),s:1.6})}return p}
+    spiral(W,H,st){const p=[],cx=W/2,cy=H/2,R=Math.min(W,H)*.47;let t=0;while(true){const r=R*.08+t*st*.3;if(r>R)break;p.push({x:cx+r*Math.cos(t),y:cy+r*Math.sin(t),s:.35+.65*r/R});t+=st*1.05/Math.max(r,8)}const yrs=12;for(let i=0;i<yrs;i++){const tt=(i+1)/yrs,r=R*.08+tt*(R*.92),a=(r-R*.08)/(st*.3);p.push({x:cx+r*Math.cos(a),y:cy+r*Math.sin(a),s:1.6})}return p}
   };
   const sample=(fn,W,H,st)=>{const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,W,H);fn(c,W,H);const d=c.getImageData(0,0,W,H).data,p=[];for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st){const v=d[((y|0)*W+(x|0))*4];if(v>40)p.push({x,y,s:v/255})}return p};
 
