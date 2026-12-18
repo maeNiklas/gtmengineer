@@ -23,9 +23,8 @@ h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter
 p{margin:0}
 a{color:inherit}
 .hdr{position:sticky;top:0;z-index:10}
-.mw{display:flex;align-items:center;justify-content:center;gap:12px;height:40px;padding:0 16px;background:#141414;color:#fff;font:500 14.5px Inter,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden}
+.mw{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:40px;padding:0 max(3vw,16px);background:#141414;color:#fff;font:500 14.5px Inter,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden}
 .mw b{font:700 14px "Space Grotesk",sans-serif;background:#d3dc00;color:#141414;border-radius:999px;padding:3px 12px;transition:background .2s}
-.mw strong{font-weight:700}
 .mw:hover b,.mw:focus-visible b{background:#fff}
 .mw:focus-visible{outline-offset:-3px}
 .top{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 max(3vw,16px);background:var(--hbg,#d3dc00);color:var(--hink,#141414);border-bottom:1px solid color-mix(in srgb,var(--hink,#141414) 18%,transparent);transition:background .4s,color .4s}
@@ -99,13 +98,13 @@ a{color:inherit}
 #lardomar .win{--dot:var(--ac)}
 footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.m{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.c.r{grid-row:1;grid-column:2}.fig{height:420px}.stats{align-items:flex-start;text-align:left}.cols{min-height:0}}
-@media(max-width:640px){.mwl{display:none}.nodes span{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:10.5px}.hub b{font-size:40px}.top{grid-template-columns:auto 1fr;padding:0 16px}.top .yr{display:none}.dots{justify-self:end}.dots a{width:18px}.dots a::before{width:9px;height:9px}.cols{grid-template-columns:minmax(0,1fr)}.c.r{grid-column:1;grid-row:3}.m{grid-row:2;padding:12px 8px}.fig{height:340px}.c{padding:32px 16px}.stats{flex-direction:row;flex-wrap:wrap;gap:16px 28px}.src.end{align-self:flex-start;text-align:left}}
+@media(max-width:640px){.nodes span{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:10.5px}.hub b{font-size:40px}.top{grid-template-columns:auto 1fr;padding:0 16px}.top .yr{display:none}.dots{justify-self:end}.dots a{width:18px}.dots a::before{width:9px;height:9px}.cols{grid-template-columns:minmax(0,1fr)}.c.r{grid-column:1;grid-row:3}.m{grid-row:2;padding:12px 8px}.fig{height:340px}.c{padding:32px 16px}.stats{flex-direction:row;flex-wrap:wrap;gap:16px 28px}.src.end{align-self:flex-start;text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.dots a::before{transition:none}}
 </style>
 </head>
 <body>
 <div class="hdr">
-<a class="mw" href="https://mindwile.com" target="_blank" rel="noopener"><span><span class="mwl">Jag är grundare av </span><strong>Mindwile</strong></span><b>mindwile.com &#8599;</b></a>
+<a class="mw" aria-label="Besök mindwile.com" href="https://mindwile.com" target="_blank" rel="noopener"><b>mindwile.com &#8599;</b></a>
 <header class="top">
   <a class="tag" href="#start">gtmengineer.se</a>
   <nav class="dots" aria-label="Vyer" id="dots"></nav>
