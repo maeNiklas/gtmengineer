@@ -1,0 +1,128 @@
+/* GTM Report — genererad från tokens.json. Ändra i tokens.json och generera om. */
+:root,[data-theme="cobalt"]{
+  --field:#1f2bd6;
+  --dot:#d8f000;
+  --ink:#ffffff;
+  --ink-muted:#c5c8f4;
+  --line:#4c55de;
+  --soft:#333eda;
+  --window:#434ddd;
+  --window-line:#6c74e4;
+  --frame:#141414;
+  --frame-ink:#ffffff;
+  --signal:#d3dc00;
+  --chapter-cobalt:#1f2bd6;
+  --chapter-cream:#efe5d1;
+  --chapter-midnight:#0a1020;
+  --chapter-plum:#2a2126;
+  --chapter-orange:#f2581b;
+  --chapter-lime:#d3dc00;
+  --chapter-rust:#9a5203;
+  --chapter-pine:#0f2a1e;
+  --chapter-magenta:#c90f95;
+  --chapter-olive:#5a5300;
+}
+[data-theme="cream"]{
+  --field:#efe5d1;
+  --dot:#e2531a;
+  --ink:#1c1712;
+  --ink-muted:#534d44;
+  --line:#c5bcab;
+  --soft:#dcd2c0;
+  --window:#f2e9d8;
+  --window-line:#c3bbad;
+}
+[data-theme="midnight"]{
+  --field:#0a1020;
+  --dot:#9fe8ff;
+  --ink:#eef3fb;
+  --ink-muted:#b3b8c2;
+  --line:#383d4c;
+  --soft:#1f2434;
+  --window:#272d3b;
+  --window-line:#535865;
+}
+[data-theme="lime"]{
+  --field:#d3dc00;
+  --dot:#d21aa8;
+  --ink:#141414;
+  --ink-muted:#46480f;
+  --line:#adb404;
+  --soft:#c2ca02;
+  --window:#dae229;
+  --window-line:#aeb424;
+}
+[data-theme="orange"]{
+  --field:#f2581b;
+  --dot:#2a1050;
+  --ink:#1d0b02;
+  --ink-muted:#541f08;
+  --line:#c74916;
+  --soft:#df5119;
+  --window:#f4733f;
+  --window-line:#c55c32;
+}
+[data-theme="magenta"]{
+  --field:#c90f95;
+  --dot:#d8f000;
+  --ink:#ffffff;
+  --ink-muted:#f1c1e3;
+  --line:#d43faa;
+  --soft:#ce259f;
+  --window:#d235a6;
+  --window-line:#dc62ba;
+}
+[data-theme="pine"]{
+  --field:#0f2a1e;
+  --dot:#9af2c0;
+  --ink:#ecfbf2;
+  --ink-muted:#b3c5bb;
+  --line:#3b5448;
+  --soft:#233d31;
+  --window:#2c4439;
+  --window-line:#566c62;
+}
+[data-theme="plum"]{
+  --field:#2a2126;
+  --dot:#7cc4ff;
+  --ink:#f3eef1;
+  --ink-muted:#bfb9bc;
+  --line:#524a4f;
+  --soft:#3c3338;
+  --window:#443c40;
+  --window-line:#6a6367;
+}
+:root{
+  --space-4:4px;
+  --space-6:6px;
+  --space-8:8px;
+  --space-10:10px;
+  --space-12:12px;
+  --space-14:14px;
+  --space-16:16px;
+  --space-18:18px;
+  --space-22:22px;
+  --space-28:28px;
+  --space-44:44px;
+  --space-56:56px;
+  --space-64:64px;
+  --radius-xs:3px;
+  --radius-sm:6px;
+  --radius-md:8px;
+  --radius-lg:10px;
+  --radius-xl:14px;
+  --radius-2xl:16px;
+  --radius-pill:999px;
+  --shadow-window:0 24px 48px -30px rgba(0,0,0,0.6);
+  --border-hair:1px;
+  --border-window:1.5px;
+  --border-rule:2px;
+  --border-focus:3px;
+  --layout-max:1240px;
+  --layout-side:260px;
+  --layout-header:104px;
+  --font-display:Doto, ui-monospace, monospace;
+  --font-head:"Space Grotesk", system-ui, sans-serif;
+  --font-text:Inter, system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, monospace;
+}
