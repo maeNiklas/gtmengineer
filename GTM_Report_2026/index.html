@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM_Report_2026 · GTM Engineering, internationella trender för svensk B2B 2027</title>
+<meta name="description" content="Årsrapport 2026: GTM Engineering. Internationella trender och deras möjliga betydelse för svensk B2B 2027. Diagram, påståenden och källor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE an annual industry report from gtmengineer.se: confident, sourced, plain Swedish
+   IDEA the same dot-matrix poster screens as the main site, bound as a printed report: cover, contents, chapters, numbered claims, source list
+   PICTURE one live dot figure on the cover; every chart is drawn from dots and bars in the chapter's ink
+   COLOUR one flat field per chapter with one contrasting ink, the site's palette
+   TYPE Doto for chapter numbers and key figures, Space Grotesk for claims and headings, Inter for text, JetBrains Mono for report running heads
+   LAYOUT a narrow left margin column (chapter number, running head) and a wide reading column; charts sit in app windows */
+:root{--bg:#d3dc00;--dot:#d21aa8;--ink:#141414}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:104px;scroll-behavior:smooth}
+body{margin:0;background:#141414;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.hdr{position:sticky;top:0;z-index:10}
+.mw{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;padding:0 max(3vw,16px);background:#141414;color:#fff;font:500 14px Inter,sans-serif;white-space:nowrap;overflow:hidden}
+.mw a{text-decoration:none}
+.mw a:hover{text-decoration:underline}
+.mw b{font:700 14px "Space Grotesk",sans-serif;background:#d3dc00;color:#141414;border-radius:999px;padding:3px 12px;display:inline-block}
+.mw a.pill:hover{text-decoration:none}.mw a.pill:hover b{background:#fff}
+.top{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 max(3vw,16px);background:var(--hbg,#d3dc00);color:var(--hink,#141414);border-bottom:1px solid color-mix(in srgb,var(--hink,#141414) 18%,transparent);transition:background .4s,color .4s}
+.tag{font:700 17px "Space Grotesk",sans-serif;letter-spacing:-.01em;color:var(--hdot,#d21aa8);-webkit-text-stroke:4px var(--hink,#141414);paint-order:stroke fill;text-decoration:none;white-space:nowrap}
+.top .rep{justify-self:end;font:500 12.5px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.dots{display:flex;gap:1px}
+.dots a{width:20px;height:44px;display:grid;place-items:center}
+.dots a::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;opacity:.55;transition:all .3s}
+.dots a.on::before{background:var(--hdot);border-color:var(--hdot);opacity:1;transform:scale(1.35)}
+.ch{background:var(--bg);color:var(--ink);--line:color-mix(in srgb,var(--ink) 20%,transparent);--soft:color-mix(in srgb,var(--ink) 9%,transparent);--wbg:color-mix(in srgb,var(--bg) 84%,#fff);--wline:color-mix(in srgb,var(--ink) 22%,transparent);border-bottom:1px solid var(--line)}
+.ch.dk{--wbg:color-mix(in srgb,var(--bg) 88%,#fff)}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.side{padding:clamp(28px,4vw,56px) clamp(16px,2.4vw,36px);border-right:1px solid var(--line)}
+.side .sticky{position:sticky;top:132px;display:flex;flex-direction:column;gap:14px}
+.num{font:900 clamp(72px,9vw,128px)/.85 Doto,ui-monospace,monospace;font-variation-settings:"ROND" 100;color:var(--dot);letter-spacing:-.04em}
+.run{font:500 11.5px/1.5 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.main{padding:clamp(28px,4vw,64px) clamp(16px,3.4vw,56px);display:flex;flex-direction:column;gap:clamp(28px,3.4vw,44px)}
+.main>h2{font-size:clamp(34px,4.4vw,62px)}
+.kick{font:500 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dot)}
+.ingress{font-size:clamp(19px,1.6vw,23px);line-height:1.5;max-width:46ch}
+.txt{max-width:66ch;display:flex;flex-direction:column;gap:14px}
+.txt p{opacity:.92}
+.txt h3{font-size:clamp(22px,2vw,28px);margin-top:10px}
+.txt ul,.txt ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+.txt li::marker{color:var(--dot);font-weight:700}
+/* claim */
+.claim{border-top:2px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:880px}
+.claim .lbl{display:flex;gap:12px;align-items:baseline;font:500 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.claim .lbl b{color:var(--dot);font-weight:500}
+.claim h3{font-size:clamp(28px,3.4vw,46px);line-height:1.06;max-width:22ch}
+.claim p{max-width:64ch;opacity:.92}
+.claim .src{font-size:13.5px;opacity:.72;border-left:3px solid var(--dot);padding-left:12px;max-width:70ch}
+/* window */
+.win{background:var(--wbg);border:1.5px solid var(--wline);border-radius:16px;overflow:hidden;box-shadow:0 24px 48px -30px rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--wline);font:500 13px "Space Grotesk",sans-serif}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--wline)}
+.bar i:first-child{background:var(--dot)}
+.bar span{margin-left:8px;opacity:.8}
+.wb{padding:clamp(16px,2vw,26px);display:flex;flex-direction:column;gap:16px}
+.wb h4{font-size:20px}
+.wb .note{font-size:13px;opacity:.7}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:var(--bg);padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.stats b{font:900 clamp(30px,3.1vw,46px)/.95 Doto,monospace;font-variation-settings:"ROND" 100;color:var(--dot);letter-spacing:-.03em;white-space:nowrap}
+.stats span{font-size:14.5px;line-height:1.4;opacity:.88}
+/* bar charts */
+.bars{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;align-items:center;gap:12px;font-size:14.5px}
+.bars .t{display:block;height:22px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bars .f{display:block;height:100%;width:0;border-radius:6px;background:var(--ink);opacity:.55;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.bars li.hi .f{background:var(--dot);opacity:1}
+.bars li.hi{font-weight:600}
+.bars .v{font:600 14.5px "Space Grotesk",sans-serif;min-width:4.2em;text-align:right;white-space:nowrap}
+.in .bars .f{width:var(--w)}
+.cols-chart{display:flex;align-items:flex-end;gap:clamp(14px,3vw,40px);height:240px;padding-top:24px;border-bottom:1.5px solid var(--wline)}
+.cols-chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.cols-chart i{display:block;width:100%;max-width:120px;height:0;border-radius:8px 8px 0 0;background:var(--ink);opacity:.5;transition:height 1.1s cubic-bezier(.2,.7,.2,1)}
+.cols-chart .hi i{background:var(--dot);opacity:1}
+.in .cols-chart i{height:var(--h)}
+.cols-chart b{font:700 clamp(20px,2vw,28px) "Space Grotesk",sans-serif}
+.cols-lbl{display:flex;gap:clamp(14px,3vw,40px);font-size:13.5px;opacity:.85;text-align:center}
+.cols-lbl span{flex:1}
+/* range */
+.range{display:flex;flex-direction:column;gap:14px}
+.range .r{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14.5px}
+.range .t{position:relative;height:22px;border-radius:6px;background:var(--soft)}
+.range .t i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--ink);opacity:.55}
+.range .hi .t i{background:var(--dot);opacity:1}
+.range .v{font:600 14.5px "Space Grotesk",sans-serif;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-size:12px;opacity:.6;padding-left:calc(min(170px,30%) + 12px);padding-right:4.5em}
+/* waffle */
+.waf{display:flex;flex-direction:column;gap:16px}
+.waf .row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:14px;align-items:start}
+.waf .row b{display:block;font:700 22px "Space Grotesk",sans-serif}
+.waf .row span{font-size:13.5px;opacity:.8;line-height:1.35;display:block}
+.waf .d{display:flex;flex-wrap:wrap;gap:4px}
+.waf .d i{width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:.45}
+.waf .row.hi .d i{background:var(--dot);opacity:1}
+/* donut */
+.donuts{display:flex;flex-wrap:wrap;gap:22px 34px}
+.donut{display:flex;align-items:center;gap:14px}
+.donut svg{width:110px;height:110px;flex:none}
+.donut circle{fill:none;stroke-width:12}
+.donut .bg{stroke:var(--soft)}
+.donut .fg{stroke:var(--dot);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+.donut text{font:700 22px "Space Grotesk",sans-serif;fill:currentColor}
+.donut p{font-size:14.5px;max-width:22ch;line-height:1.4}
+/* stacked */
+.stack{display:flex;height:46px;border-radius:10px;overflow:hidden;gap:2px}
+.stack div{display:flex;align-items:center;padding:0 12px;font:600 14px "Space Grotesk",sans-serif;white-space:nowrap;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* layers */
+.layers{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.layers li{display:grid;grid-template-columns:44px minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--dot) calc(var(--k) * 1%),transparent);border:1px solid var(--wline)}
+.layers b{font:900 26px Doto,monospace;font-variation-settings:"ROND" 100;color:var(--dot)}
+.layers h4{font-size:17px}
+.layers span{font-size:13.5px;opacity:.85;line-height:1.4}
+/* loop vs funnel */
+.loopfig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.loopfig svg{width:100%;height:auto;display:block}
+.loopfig svg text{font:600 13px Inter,sans-serif;fill:currentColor}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{border:1.5px solid var(--wline);border-radius:14px;padding:18px;background:var(--wbg);display:flex;flex-direction:column;gap:8px}
+.card b{font:900 30px/1 Doto,monospace;font-variation-settings:"ROND" 100;color:var(--dot)}
+.card h4{font-size:19px}
+.card p{font-size:15px;opacity:.88;line-height:1.5}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.check li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:15.5px;line-height:1.45}
+.check li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;border:2px solid var(--dot);box-shadow:inset 0 0 0 3px var(--wbg),inset 0 0 0 9px var(--dot)}
+.check.no li::before{border-radius:4px;box-shadow:none;background:linear-gradient(45deg,transparent 42%,var(--dot) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--dot) 42% 58%,transparent 58%)}
+.check li b{font-weight:600}
+/* exec */
+.exec{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.exec li{background:var(--bg);padding:22px;display:flex;flex-direction:column;gap:8px}
+.exec li b{font:900 34px/1 Doto,monospace;font-variation-settings:"ROND" 100;color:var(--dot)}
+.exec li h4{font-size:19px}
+.exec li p{font-size:15px;opacity:.88;line-height:1.5}
+.exec li a{font-size:13px;opacity:.75}
+/* toc */
+.toc{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.toc li a{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.toc li a:hover h4{text-decoration:underline}
+.toc b{font:900 30px/1 Doto,monospace;font-variation-settings:"ROND" 100;color:var(--dot)}
+.toc h4{font-size:clamp(19px,1.8vw,24px)}
+.toc span{font:500 12px "JetBrains Mono",monospace;opacity:.7;letter-spacing:.06em}
+/* cover */
+.cover .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100svh - 104px)}
+.cover .l{padding:clamp(28px,4vw,64px) clamp(16px,3.4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;border-right:1px solid var(--line)}
+.cover h1{font-size:clamp(46px,6.6vw,96px);letter-spacing:-.04em}
+.cover h1 em{font-style:normal;color:var(--dot);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.badge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font:500 12.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.meta div{padding:12px 10px 0 0}
+.meta b{display:block;font:900 clamp(30px,3vw,44px)/1 Doto,monospace;font-variation-settings:"ROND" 100;color:var(--dot)}
+.meta span{font-size:13px;opacity:.85}
+.cover .r{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}
+.fig{position:relative;width:100%;height:min(64svh,600px);min-height:300px}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.hint{font-size:13px;opacity:.7;text-align:center}
+.quote{font:700 clamp(30px,3.8vw,54px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.03em;max-width:24ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;align-self:flex-start}
+.btn:hover{background:var(--dot);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+.refs h4{font-size:17px;margin-bottom:8px}
+.refs ul{margin:0;padding-left:1.1em;font-size:14.5px;display:flex;flex-direction:column;gap:5px;line-height:1.45}
+.refs li::marker{color:var(--dot)}
+.refs em{font-style:italic}
+.face{display:flex;gap:16px;align-items:center}
+.face img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--dot)}
+footer{background:#141414;color:#fff;font-size:14px;padding:22px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+footer a{color:#d3dc00}
+:focus-visible{outline:3px solid var(--dot);outline-offset:3px}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}.side .sticky{position:static;flex-direction:row;align-items:flex-end;gap:18px;flex-wrap:wrap}.num{font-size:84px}.cover .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.cover .l{border-right:0}.cover .r{border-top:1px solid var(--line)}.fig{height:420px}.grid3{grid-template-columns:minmax(0,1fr)}.exec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:16px}.top{grid-template-columns:auto 1fr;padding:0 16px}.top .rep{display:none}.dots{justify-self:end}.dots a{width:13px}.dots a::before{width:7px;height:7px}.grid2,.refs,.loopfig{grid-template-columns:minmax(0,1fr)}.bars li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.bars .t{grid-column:1/-1;grid-row:2}.range .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.range .t{grid-column:1/-1;grid-row:2}.axis{padding-left:0;padding-right:0}.waf .row{grid-template-columns:minmax(0,1fr)}.layers li{grid-template-columns:34px minmax(0,1fr)}.layers span{grid-column:2}.meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0}.fig{height:330px}.mw .back{font-size:13px}.toc li a{grid-template-columns:52px minmax(0,1fr)}.toc span{display:none}.cols-chart{height:200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="mw"><a class="back" href="/">&larr; Tillbaka till gtmengineer.se</a><a class="pill" href="https://mindwile.com" target="_blank" rel="noopener" aria-label="Besök mindwile.com"><b>mindwile.com &#8599;</b></a></div>
+  <header class="top">
+    <a class="tag" href="/">gtmengineer.se</a>
+    <nav class="dots" aria-label="Rapportens kapitel" id="dots"></nav>
+    <span class="rep">Rapport · GTM_Report_2026</span>
+  </header>
+</div>
+
+<main>
+
+<!-- OMSLAG -->
+<section class="ch cover" id="omslag" data-name="Omslag" style="--bg:#d3dc00;--dot:#d21aa8;--ink:#141414">
+  <div class="wrap">
+    <div class="l">
+      <span class="badge"><i></i>Årsrapport · GTM_Report_2026</span>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <h1>GTM <em>Engineering</em></h1>
+        <p class="ingress">Internationella trender och deras möjliga betydelse för svensk B2B 2027.</p>
+        <p style="max-width:52ch;opacity:.85">En analys av året då B2B-säljmotorn blev en teknisk disciplin: signaldrivna loopar, agentiska plattformar och orkestrerad GTM engineering.</p>
+      </div>
+      <div class="meta">
+        <div><b>5</b><span>kapitel</span></div>
+        <div><b>10</b><span>insikter</span></div>
+        <div><b>21</b><span>påståenden</span></div>
+        <div><b>38</b><span>källor</span></div>
+      </div>
+      <p class="run">Publicerad 28 december 2026 · gtmengineer.se</p>
+    </div>
+    <div class="r">
+      <div class="fig"><canvas data-shape="loop" aria-label="Prickfigur: en självlärande loop runt texten GTM"></canvas></div>
+      <p class="hint">Dra muspekaren genom figuren</p>
+    </div>
+  </div>
+</section>
+
+<!-- INNEHÅLL -->
+<section class="ch" id="innehall" data-name="Innehåll" style="--bg:#efe5d1;--dot:#e2531a;--ink:#1c1712">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">00</div><p class="run">Innehåll<br>och förord</p></div></aside>
+    <div class="main">
+      <p class="kick">Innehåll</p>
+      <ol class="toc">
+        <li><a href="#forord"><b>00</b><h4>Förord och begreppen</h4><span>Vad är GTM engineering?</span></a></li>
+        <li><a href="#rollen"><b>01</b><h4>Rollen i siffror</h4><span>TechTrees Europa-kartläggning</span></a></li>
+        <li><a href="#teknik"><b>02</b><h4>Teknologin och den självlärande processen</h4><span>Sju lager</span></a></li>
+        <li><a href="#nar"><b>03</b><h4>När behöver man en GTM engineer?</h4><span>Beslutsramverk</span></a></li>
+        <li><a href="#summary"><b>04</b><h4>Executive summary: tio insikter</h4><span>Översikt</span></a></li>
+        <li><a href="#k1"><b>K1</b><h4>AI-agenter i GTM</h4><span>Kapitel 1</span></a></li>
+        <li><a href="#k2"><b>K2</b><h4>Signalbaserad försäljning</h4><span>Kapitel 2</span></a></li>
+        <li><a href="#k3"><b>K3</b><h4>CRM och RevOps</h4><span>Kapitel 3</span></a></li>
+        <li><a href="#k4"><b>K4</b><h4>Outbound-renässansen</h4><span>Kapitel 4</span></a></li>
+        <li><a href="#k5"><b>K5</b><h4>Teknologistacken för svensk B2B 2027</h4><span>Kapitel 5</span></a></li>
+        <li><a href="#rek"><b>05</b><h4>Fem rekommendationer för 2027</h4><span>Slutsats</span></a></li>
+        <li><a href="#kallor"><b>06</b><h4>Källor och referenser</h4><span>38 källor</span></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FÖRORD -->
+<section class="ch" id="forord" data-name="Förord" style="--bg:#efe5d1;--dot:#e2531a;--ink:#1c1712">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">00</div><p class="run">Förord<br>Begreppen</p></div></aside>
+    <div class="main">
+      <p class="kick">Förord</p>
+      <h2>2026 blev GTM ett ingenjörsproblem</h2>
+      <p class="ingress">Det här är den första årliga rapporten som behandlar GTM engineering som en egen disciplin. Data, agenter, workflows och signalsystem byggs som systemkomponenter i stället för som manuella processer.</p>
+      <div class="txt">
+        <p>Grunderna har inte förändrats. Svenska B2B-bolag säljer fortfarande på förtroende, specificitet och timing. Men mekaniken runt det har byggts om i grunden: hur vi hittar rätt företag, når rätt person, vet när det är läge och mäter om det fungerar. Den som inte har läst av det riskerar att bygga 2027 års säljmaskin på 2022 års logik.</p>
+        <h3>Fem rörelser som definierade året</h3>
+        <ol>
+          <li><b>AI-agenter blev produktion, inte pilot,</b> men gav också höga abonnemangskostnader utan motsvarande avkastning hos många.</li>
+          <li><b>Signalbaserad försäljning nådde moget skede och sprack.</b> First-party-signaler och egen datafabrik tog över.</li>
+          <li><b>CRM blev agentiskt.</b> Kriget handlar om vem som blir operativsystemet för den agentiska revenue-stacken.</li>
+          <li><b>Outbound genomgick en identitetskris.</b> Deliverability blev en kvartalsvis ingenjörsdisciplin.</li>
+          <li><b>Stacken för svensk B2B konsoliderades</b> kring EU-datahemvist, hybrid PLG och sälj, och ett tydligt urval av verktyg.</li>
+        </ol>
+      </div>
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>begreppen.md</span></div>
+        <div class="wb">
+          <h4>Vad är GTM engineering?</h4>
+          <p style="font-size:15.5px;opacity:.9">Den tekniska disciplinen att bygga, orkestrera och automatisera den infrastruktur som en modern säljorganisation körs på. Där en säljchef tänker på kampanjer, pipeline och coaching, tänker en GTM engineer på API:er, datafabriker, triggade workflows, berikning, scoring och agenter. Rolltiteln etablerades i amerikansk SaaS 2023, till stor del driven av Clay.</p>
+          <div class="cards">
+            <div class="card"><b>01</b><h4>Datafabrik</h4><p>Data om prospekt, kunder och beteenden behandlas som en kontinuerligt uppdaterad produktionsmiljö, inte som en statisk listimport.</p></div>
+            <div class="card"><b>02</b><h4>Orkestrering</h4><p>CRM, berikning, sekvenser, AI och annonsplattformar binds ihop så att en signal på ett ställe triggar en relevant handling på ett annat.</p></div>
+            <div class="card"><b>03</b><h4>Agentisk exekvering</h4><p>Repetitiva, regelstyrda beslut som routing, kvalificering och första kontakt delegeras till agenter som agerar inom definierade gränser.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLLEN -->
+<section class="ch dk" id="rollen" data-name="Rollen i siffror" style="--bg:#0a1020;--dot:#9fe8ff;--ink:#eef3fb">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">01</div><p class="run">Rollen i siffror<br>TechTree, juni 2026</p></div></aside>
+    <div class="main">
+      <p class="kick">Rollen i siffror</p>
+      <h2>En ny roll som växer tretton gånger på två år</h2>
+      <p class="ingress">TechTree publicerade i juni 2026 den första systematiska kartläggningen av GTM engineer-rollen i Europa.</p>
+      <div class="stats">
+        <div><b>492</b><span>titulerade GTM engineers i Europa</span></div>
+        <div><b>29</b><span>länder</span></div>
+        <div><b>402</b><span>arbetsgivare</span></div>
+        <div><b>13x</b><span>tillväxt i rollstarter 2023–2025</span></div>
+      </div>
+
+      <div class="grid2">
+        <div class="win chart">
+          <div class="bar"><i></i><i></i><i></i><span>rollstarter.csv</span></div>
+          <div class="wb">
+            <h4>Nya rollstarter per år, Europa</h4>
+            <div class="cols-chart">
+              <div><b>33</b><i style="--h:7%"></i></div>
+              <div class="hi"><b>446</b><i style="--h:92%"></i></div>
+            </div>
+            <div class="cols-lbl"><span>2023</span><span>2025</span></div>
+            <p class="note">Kvartalsvisa starter har legat över 100 sedan Q1 2025. Globalt fanns över 3 000 GTM engineering-roller på LinkedIn i januari 2026, ungefär dubbelt mot mitten av 2025.</p>
+          </div>
+        </div>
+        <div class="win chart">
+          <div class="bar"><i></i><i></i><i></i><span>geografi.csv</span></div>
+          <div class="wb">
+            <h4>Andel av Europas GTM engineers per land</h4>
+            <ul class="bars">
+              <li><span>Storbritannien</span><span class="t"><span class="f" style="--w:45.6%"></span></span><span class="v">22,2 %</span></li>
+              <li><span>Frankrike</span><span class="t"><span class="f" style="--w:32.6%"></span></span><span class="v">15,9 %</span></li>
+              <li><span>Tyskland</span><span class="t"><span class="f" style="--w:23%"></span></span><span class="v">11,2 %</span></li>
+              <li><span>Övriga 25 länder</span><span class="t"><span class="f" style="--w:100%"></span></span><span class="v">48,7 %</span></li>
+              <li class="hi"><span>Sverige</span><span class="t"><span class="f" style="--w:4.1%"></span></span><span class="v">ca 2 %</span></li>
+            </ul>
+            <p class="note">Sverige: ungefär 10 personer med explicit GTM engineer-titel. ”Övriga” är resten upp till 100 %, där Sverige ingår.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 01</b><span>Rollen</span></p>
+        <h3>Flaskhalsen är namnet, inte kompetensen.</h3>
+        <p>För varje person med titeln GTM engineer finns ungefär 34 som redan gör arbetet under en annan titel: Clay-operatörer, outbound-specialister, growth engineers och marketing engineers. Breddar man till RevOps, SalesOps och MarketingOps blir poolen 124 gånger större än den titulerade.</p>
+        <p class="src">Källa: TechTree, <em>The rise of the GTM Engineer in Europe</em>, juni 2026 (n=492, kompletterat med ca 61 000 närliggande roller).</p>
+      </div>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>skuggan.csv</span></div>
+        <div class="wb">
+          <h4>Titulerade, skuggbyggare och bredare pool. En prick = 500 personer</h4>
+          <div class="waf" id="waffle"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="win chart">
+          <div class="bar"><i></i><i></i><i></i><span>stader.csv</span></div>
+          <div class="wb">
+            <h4>Flest GTM engineers per stad</h4>
+            <ul class="bars">
+              <li><span>London</span><span class="t"><span class="f" style="--w:100%"></span></span><span class="v">69</span></li>
+              <li><span>Paris</span><span class="t"><span class="f" style="--w:60.9%"></span></span><span class="v">42</span></li>
+              <li><span>Berlin</span><span class="t"><span class="f" style="--w:34.8%"></span></span><span class="v">24</span></li>
+              <li><span>Barcelona</span><span class="t"><span class="f" style="--w:33.3%"></span></span><span class="v">23</span></li>
+              <li><span>Amsterdam</span><span class="t"><span class="f" style="--w:29%"></span></span><span class="v">20</span></li>
+              <li><span>Bryssel</span><span class="t"><span class="f" style="--w:27.5%"></span></span><span class="v">19</span></li>
+              <li><span>München</span><span class="t"><span class="f" style="--w:24.6%"></span></span><span class="v">17</span></li>
+            </ul>
+            <p class="note">Framväxande hubbar: Warszawa (11), Belgrad (8) och Lissabon (8).</p>
+          </div>
+        </div>
+        <div class="win chart">
+          <div class="bar"><i></i><i></i><i></i><span>bakgrund.csv</span></div>
+          <div class="wb">
+            <h4>Vanligaste bakgrunder bland klassificerbara</h4>
+            <ul class="bars">
+              <li class="hi"><span>Ingenjör och data</span><span class="t"><span class="f" style="--w:100%"></span></span><span class="v">17 %</span></li>
+              <li><span>Marketing och growth</span><span class="t"><span class="f" style="--w:82%"></span></span><span class="v">14 %</span></li>
+              <li><span>Sales och BD</span><span class="t"><span class="f" style="--w:82%"></span></span><span class="v">14 %</span></li>
+            </ul>
+            <p class="note">En sökprofil som utgår från säljbakgrund missar de starkaste kandidaterna.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 02</b><span>Senioritet</span></p>
+        <h3>Titeln säger ingenting om erfarenhet. Levererade system gör det.</h3>
+        <p>73 % av Europas GTM engineers har en titel utan senioritetsmarkör, och 20 % är remote-anställda av amerikanska bolag. Titeln kan inte skilja en nyanställd från en operatör med fem år bakom sig. Bevis på byggda system, som Clay-flöden, n8n-workflows och berikningspipelines, är i dag den enda senioritetssignal som fungerar.</p>
+        <p class="src">Källa: TechTree, <em>The rise of the GTM Engineer in Europe</em>, juni 2026.</p>
+      </div>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>arbetsgivare.csv</span></div>
+        <div class="wb">
+          <h4>Vilka anställer GTM engineers? Andel av klassificerbara arbetsgivare</h4>
+          <div class="stack" role="img" aria-label="Byråer och konsultbolag 44 procent, produktbolag 35 procent, övriga 21 procent">
+            <div style="flex:44;background:var(--dot);color:#0a1020">44 %</div>
+            <div style="flex:35;background:color-mix(in srgb,var(--ink) 55%,transparent);color:#0a1020">35 %</div>
+            <div style="flex:21;background:color-mix(in srgb,var(--ink) 18%,transparent)">21 %</div>
+          </div>
+          <div class="legend"><span><i style="background:var(--dot)"></i>Byråer och konsultbolag</span><span><i style="background:color-mix(in srgb,var(--ink) 55%,transparent)"></i>Produktbolag</span><span><i style="background:color-mix(in srgb,var(--ink) 18%,transparent)"></i>Övriga</span></div>
+          <p class="note">Medianarbetsgivaren är grundad 2021. Bara ca 4 % av GTM engineers sitter på bolag med fler än 1 000 anställda: enterprise-vågen har knappt börjat.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEKNIK -->
+<section class="ch dk" id="teknik" data-name="Teknologin" style="--bg:#2a2126;--dot:#7cc4ff;--ink:#f3eef1">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">02</div><p class="run">Teknologin<br>Den självlärande processen</p></div></aside>
+    <div class="main">
+      <p class="kick">Teknologin bakom GTM engineering</p>
+      <h2>Från linjär tratt till självlärande loop</h2>
+      <p class="ingress">Där GTM engineering är arkitekturen är den självlärande processen operativmodellen. Varje mejl, produktbesök och samtal blir data som skärper nästa insats.</p>
+
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>loop-vs-tratt.svg</span></div>
+        <div class="wb">
+          <div class="loopfig">
+            <svg viewBox="0 0 300 300" role="img" aria-label="Linjär tratt: lead, MQL, SQL, opportunity, kund. Envägs-övergångar.">
+              <g fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2">
+                <path d="M30 30h240l-30 48H60z"/><path d="M60 84h180l-26 48H86z"/><path d="M86 138h128l-22 48h-84z"/><path d="M108 192h84l-16 44h-52z"/>
+              </g>
+              <text x="150" y="58" text-anchor="middle">Lead → MQL</text>
+              <text x="150" y="112" text-anchor="middle">SQL</text>
+              <text x="150" y="166" text-anchor="middle">Opportunity</text>
+              <text x="150" y="218" text-anchor="middle">Kund</text>
+              <text x="150" y="276" text-anchor="middle" style="opacity:.7">Linjär tratt: envägs-steg</text>
+            </svg>
+            <svg viewBox="-30 0 360 300" role="img" aria-label="Självlärande loop: signal, berikning, kontakt, möte, samtalsdata, tillbaka till datalagret som skärper nästa prioritering.">
+              <defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dot)"/></marker></defs>
+              <circle cx="150" cy="140" r="92" fill="none" stroke="var(--dot)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+              <path d="M222 83 A92 92 0 0 1 240 160" fill="none" stroke="var(--dot)" stroke-width="3" marker-end="url(#ar)"/>
+              <path d="M78 197 A92 92 0 0 1 60 120" fill="none" stroke="var(--dot)" stroke-width="3" marker-end="url(#ar)"/>
+              <g style="font-size:12.5px">
+                <text x="150" y="40" text-anchor="middle">Signal</text>
+                <text x="252" y="104">Berikning</text>
+                <text x="250" y="196">Kontakt</text>
+                <text x="150" y="250" text-anchor="middle">Möte och samtal</text>
+                <text x="10" y="196">Insikter</text>
+                <text x="16" y="104">Datalager</text>
+              </g>
+              <text x="150" y="146" text-anchor="middle" style="font:700 16px 'Space Grotesk'">lär sig</text>
+              <text x="150" y="286" text-anchor="middle" style="opacity:.7">Självlärande loop: varje varv skärper nästa</text>
+            </svg>
+          </div>
+          <p class="note">Konceptet bygger vidare på growth loops från produktutveckling (Reforge, Brian Balfour), men appliceras på hela intäktsmotorn.</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 03</b><span>Arkitektur</span></p>
+        <h3>Utan återkoppling är arkitekturen bara dyr infrastruktur.</h3>
+        <p>Den självlärande processen är det som gör GTM engineering värdefull. Det var i glappet mellan arkitektur och verklig återkoppling som mycket av 2026 års GTM-investeringar misslyckades. Varje lager som saknas bryter cykeln, och därför är GTM engineering ett arkitekturarbete, inte ett verktygsval.</p>
+        <p class="src">Källa: rapportens analys, med stöd i Reforge och Brian Balfour om growth loops.</p>
+      </div>
+
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>stacken-2026.md</span></div>
+        <div class="wb">
+          <h4>De sju lagren i 2026 års GTM-tech-stack</h4>
+          <ol class="layers">
+            <li style="--k:46"><b>7</b><h4>Intelligens och återkoppling</h4><span>Gong, Chorus, Fireflies, Avoma, Dreamdata, Clari. Här sluts cykeln.</span></li>
+            <li style="--k:40"><b>6</b><h4>Agenter</h4><span>11x, Artisan, HubSpot Breeze, Agentforce, Claude, OpenAI Agents SDK, MCP.</span></li>
+            <li style="--k:34"><b>5</b><h4>Exekvering</h4><span>Outreach, Salesloft, Apollo, Reply.io, HeyReach, Expandi, Smartlead, Instantly, Lemlist.</span></li>
+            <li style="--k:28"><b>4</b><h4>CRM och workflow</h4><span>Salesforce, HubSpot, Attio, Folk, n8n, Make, Zapier.</span></li>
+            <li style="--k:22"><b>3</b><h4>Berikning</h4><span>Clay, Apollo, ZoomInfo, Lusha, Cognism, Sales Navigator, Claygent.</span></li>
+            <li style="--k:16"><b>2</b><h4>Signal och intent</h4><span>Clay med 150+ datapartners, Bombora, 6sense, Demandbase, UserGems, Common Room, Warmly.</span></li>
+            <li style="--k:10"><b>1</b><h4>Data</h4><span>Snowflake, BigQuery, Databricks, Hightouch, Census, Segment, RudderStack.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="txt">
+        <h3>Tre strukturella förändringar 2026</h3>
+        <ul>
+          <li><b>Lager slås samman.</b> Clay gick från berikning till signal-orkestrering och är på väg att bli agentplattform. Kategorigränserna blir otydligare och köpbesluten svårare.</li>
+          <li><b>Agenter blir förstklassiga medborgare.</b> Det som 2023 var en funktion är 2026 en egen produktkategori, med egen prislapp.</li>
+          <li><b>MCP blir interoperabilitetsstandard.</b> Det tysta skiftet som kan bli viktigast över tid, eftersom det minskar inlåsningen i en enskild plattform.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÄR -->
+<section class="ch" id="nar" data-name="När behövs rollen" style="--bg:#f2581b;--dot:#2a1050;--ink:#1d0b02">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">03</div><p class="run">När behöver man<br>en GTM engineer?</p></div></aside>
+    <div class="main">
+      <p class="kick">När behöver man en GTM engineer, och varför?</p>
+      <h2>Rätt medicin för rätt problem</h2>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 04</b><span>Ekonomin</span></p>
+        <h3>Det kostar i dag 2 dollar att vinna 1 dollar i ny ARR.</h3>
+        <p>B2B-bolagens kundanskaffningskostnad har stigit till ungefär två dollar i sälj- och marknadskostnad för varje dollar i ny ARR, mer än dubbelt mot för sju år sedan. Svaret är inte att skära i sälj och marknad, utan att bygga en säljmotor som gör mer per spenderad krona. Det är precis den kvoten en GTM engineer har i uppdrag att angripa.</p>
+        <p class="src">Källa: TechTree, juni 2026, och återkommande benchmarkstudier 2025–2026 som rapporten hänvisar till.</p>
+      </div>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>cac-kvot.csv</span></div>
+        <div class="wb">
+          <h4>Sälj- och marknadskostnad per 1 dollar ny ARR</h4>
+          <ul class="bars">
+            <li><span>Ny ARR</span><span class="t"><span class="f" style="--w:50%"></span></span><span class="v">1 $</span></li>
+            <li class="hi"><span>Kostnad för att vinna den</span><span class="t"><span class="f" style="--w:100%"></span></span><span class="v">2 $</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span>dags-nu.md</span></div>
+          <div class="wb">
+            <h4>Tecken på att det är dags</h4>
+            <ul class="check">
+              <li><span><b>Säljteamet har växt förbi tribal knowledge,</b> oftast runt 5–10 SDR:er och AE:er.</span></li>
+              <li><span><b>CAC-kvoten rör sig åt fel håll.</b> Mer budget ger proportionellt mindre pipeline.</span></li>
+              <li><span><b>Verktygen pratar inte med varandra.</b> Data flyttas manuellt.</span></li>
+              <li><span><b>Inkommande leads hanteras inkonsekvent.</b></span></li>
+              <li><span><b>Säljare lägger över 30 % av tiden på admin.</b></span></li>
+              <li><span><b>Ni vill testa signalbaserad outreach</b> men saknar någon som kan bygga flödet.</span></li>
+            </ul>
+            <p class="note">Två eller tre räcker för att börja utreda rollen. Fyra eller fler innebär att ni redan betalar priset för att inte ha den.</p>
+          </div>
+        </div>
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span>for-tidigt.md</span></div>
+          <div class="wb">
+            <h4>När det är för tidigt</h4>
+            <ul class="check no">
+              <li><span><b>Före product-market fit.</b> Att automatisera fel säljprocess accelererar ingenting.</span></li>
+              <li><span><b>Under 100 kunder eller 1 M€ i ARR.</b> Datamängden är för liten för meningsfullt signalarbete.</span></li>
+              <li><span><b>Säljteamet använder inte det CRM ni har.</b></span></li>
+              <li><span><b>Ingen tydlig uppdragsgivare.</b> Utan en CRO eller CMO som äger prioriteringarna hamnar rollen i politiskt ingenmansland.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 05</b><span>Tålamod</span></p>
+        <h3>Värdet syns först efter fyra månader.</h3>
+        <p>En första GTM engineer behöver typiskt 90–120 dagar för att få signalinfrastruktur, CRM-hygien, berikningspipeline och den första outbound-automationen i produktion. Under den tiden syns inget stort lyft i pipeline. Värdet kommer under månad 4–12, när infrastrukturen börjar producera.</p>
+        <p class="src">Källa: rapportens analys av typiska 90-dagarsprojekt för en första GTM engineer.</p>
+      </div>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>tidslinje.csv</span></div>
+        <div class="wb">
+          <h4>Från bygge till effekt, månad 0–12</h4>
+          <div class="range">
+            <div class="r"><span>Bygge i produktion</span><span class="t"><i style="left:0;width:33%"></i></span><span class="v">0–4 mån</span></div>
+            <div class="r hi"><span>Effekt i pipeline</span><span class="t"><i style="left:33%;width:67%"></i></span><span class="v">4–12 mån</span></div>
+          </div>
+          <div class="axis"><span>0</span><span>4</span><span>8</span><span>12</span></div>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="card"><b>A</b><h4>Anställa</h4><p>800 000–1 200 000 kr per år i totalkostnad. Djup kunskap, men svår rekrytering i konkurrens med amerikanska bolag.</p></div>
+        <div class="card"><b>B</b><h4>Hyra in fraktionellt</h4><p>20–60 % av en heltid per månad. Kom igång utan risken i en fast anställning.</p></div>
+        <div class="card"><b>C</b><h4>Outsourca helt</h4><p>Hela säljmaskinen byggs och drivs externt. Rätt när GTM inte är en strategisk kärnkompetens.</p></div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 06</b><span>Beslutet</span></p>
+        <h3>Rätt problem, rätt moment, rätt mandat. I den ordningen.</h3>
+        <p>Tre frågor före beslutet: Har vi en bekräftad säljmotor som bara skalar för långsamt? Har vi en CRO eller CMO som vill äga beslutet och mäta utfallet? Har vi råd att investera 6–12 månader innan det syns? Att missa någon av dem var den vanligaste orsaken till att GTM engineering-projekt havererade 2026. Inte verktygsvalet, inte talangen.</p>
+        <p class="src">Källa: rapportens beslutsramverk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXECUTIVE SUMMARY -->
+<section class="ch" id="summary" data-name="Executive summary" style="--bg:#d3dc00;--dot:#d21aa8;--ink:#141414">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">04</div><p class="run">Executive summary<br>Tio insikter</p></div></aside>
+    <div class="main">
+      <p class="kick">Executive summary</p>
+      <h2>Tio insikter från 2026 för svensk B2B 2027</h2>
+      <ol class="exec">
+        <li><b>01</b><h4>AI-agenter är i produktion, men avkastningen är ojämn</h4><p>Agenter fungerar mot ett konkret flaskhalsproblem, inte när de ska ersätta hela roller.</p><a href="#k1">Kapitel 1 &rarr;</a></li>
+        <li><b>02</b><h4>CRM blev en agentisk plattform, inte en databas</h4><p>En strukturell förändring, inte en uppdatering.</p><a href="#k3">Kapitel 3 &rarr;</a></li>
+        <li><b>03</b><h4>Signalbaserad försäljning är mogen, och överutnyttjad</h4><p>En rutinmässigt bevakad signal är den nya kalla listan, med färskare tidsstämpel.</p><a href="#k2">Kapitel 2 &rarr;</a></li>
+        <li><b>04</b><h4>First-party-signaler ger 3–4 gånger högre mötesfrekvens</h4><p>2–4 % mot 0,5–1 % från intent-data.</p><a href="#k2">Kapitel 2 &rarr;</a></li>
+        <li><b>05</b><h4>Cold email har inte dött, men krympt</h4><p>5,9 % svarsfrekvens. Mejl plus LinkedIn ger 21,7 %.</p><a href="#k4">Kapitel 4 &rarr;</a></li>
+        <li><b>06</b><h4>LinkedIn blev primär kanal för relationell försäljning</h4><p>12,4 % svarsfrekvens, men algoritmen straffar massutskick.</p><a href="#k4">Kapitel 4 &rarr;</a></li>
+        <li><b>07</b><h4>AI-personalisering höjde golvet och sänkte taket</h4><p>Differentieringen ligger i signalens relevans, inte i textens personlighet.</p><a href="#k4">Kapitel 4 &rarr;</a></li>
+        <li><b>08</b><h4>Deliverability är engineering, inte setup</h4><p>94,2 % inkorgsplacering autentiserat, mot 72,1 %.</p><a href="#k4">Kapitel 4 &rarr;</a></li>
+        <li><b>09</b><h4>250–600 tkr per år för en modern säljstack</h4><p>För en organisation på 15 personer. Välj på EU-datahemvist, inte funktionslista.</p><a href="#k5">Kapitel 5 &rarr;</a></li>
+        <li><b>10</b><h4>Hybrid PLG och sälj dominerar bland svenska scale-ups</h4><p>PQL som väcker proaktivt sälj skiljer snabbväxare från resten.</p><a href="#k5">Kapitel 5 &rarr;</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- K1 -->
+<section class="ch" id="k1" data-name="Kapitel 1" style="--bg:#9a5203;--dot:#ffb3e1;--ink:#fff3e6">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">K1</div><p class="run">Kapitel 1<br>AI-agenter i GTM</p></div></aside>
+    <div class="main">
+      <p class="kick">Kapitel 1</p>
+      <h2>AI-agenter: från copilot till autonom</h2>
+      <p class="ingress">I januari var ”AI SDR” en säljare som skrev mejl med ChatGPT. I december var en agent ett autonomt system som drev en sekvens, läste svar, bokade möten och skrev till CRM.</p>
+      <div class="stats">
+        <div><b>1,5</b><span>miljarder dollar i ARR för Salesforce Agentforce, september 2026</span></div>
+        <div><b>+240 %</b><span>tillväxt på ett år</span></div>
+        <div><b>29 000</b><span>kumulativa affärer</span></div>
+        <div><b>2–4</b><span>agenter i kombination hos team med verkligt pipelinelyft</span></div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 07</b><span>Agenter</span></p>
+        <h3>Deployade agenter är inte samma sak som agenter som skapar intäkt.</h3>
+        <p>Samma dag som Salesforce passerade 1,5 miljarder dollar i Agentforce-ARR rapporterade en undersökning bland partners att Agentforce inte driver bokningar hos majoriteten av deras kunder. Agenter fungerar för routing och kvalificering av inbound, samtalsanalys, CRM-hygien och berikning. De fungerar inte som fullständig ersättning för SDR-arbetet, eftersom hela branschen då skickar exakt samma typ av mejl.</p>
+        <p class="src">Källor: Seafoam Media, <em>September 2026 RevOps News: AI Spend vs. Returns</em>; Mutiny, <em>AI sales agents: The 2026 category guide</em>.</p>
+      </div>
+
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>tre-lager.md</span></div>
+        <div class="wb">
+          <h4>Tre läger som kristalliserades under året</h4>
+          <div class="cards">
+            <div class="card"><b>01</b><h4>CRM-native agenter</h4><p>Salesforce Agentforce och HubSpot Breeze, byggda direkt i CRM-plattformarna.</p></div>
+            <div class="card"><b>02</b><h4>Autonoma prospekteringsagenter</h4><p>11x (Alice), Artisan (Ava), AiSDR och Regie.ai, positionerade som ersättare av SDR-rollen.</p></div>
+            <div class="card"><b>03</b><h4>Horisontella agentplattformar</h4><p>Clay med Claygent, Mutiny, Relevance AI, n8n och OpenAI Agents SDK: infrastruktur för att bygga egna.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 08</b><span>Lärdom</span></p>
+        <h3>Specificitet vann över bredd. Korta cykler vann över långa.</h3>
+        <p>Agenter som tog sig an ett specifikt flaskhalsproblem levererade mätbart värde, oavsett leverantör. Team med verkligt pipelinelyft körde i snitt 2–4 agenter, var och en mot sin egen flaskhals. Pilotcykler på 90 dagar presterade bättre än utvärderingsplaner på 12 månader, eftersom agentmarknaden rörde sig snabbare än utvärderingarna.</p>
+        <p class="src">Källor: Mutiny, <em>The best AI agents for B2B sales in 2026</em>; HeyReach, <em>The Best AI Agents for GTM Engineering</em>; Landbase, <em>Top AI Agents for Go-to-Market Strategies (2026)</em>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- K2 -->
+<section class="ch dk" id="k2" data-name="Kapitel 2" style="--bg:#0f2a1e;--dot:#9af2c0;--ink:#ecfbf2">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">K2</div><p class="run">Kapitel 2<br>Signalbaserad<br>försäljning</p></div></aside>
+    <div class="main">
+      <p class="kick">Kapitel 2</p>
+      <h2>Från jakt på data till jakt på first-party</h2>
+      <p class="ingress">I mars 2026 sänkte Clay priset på sin tredjepartsdata med 50–90 %. Det var inte en PR-rörelse utan ett tyst erkännande: datan är inte längre fördelen.</p>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>intent.csv</span></div>
+        <div class="wb">
+          <h4>Hur säljteam ser på köpt intent-data</h4>
+          <div class="donuts">
+            <div class="donut"><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="45"/><circle class="fg" cx="55" cy="55" r="45" data-p="87"/><text x="55" y="62" text-anchor="middle">87 %</text></svg><p>bedömer köpt intent-data som opålitlig eller uppblåst</p></div>
+            <div class="donut"><svg viewBox="0 0 110 110"><circle class="bg" cx="55" cy="55" r="45"/><circle class="fg" cx="55" cy="55" r="45" data-p="26"/><text x="55" y="62" text-anchor="middle">26 %</text></svg><p>av datan översätts till verkliga affärsmöjligheter</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 09</b><span>Signaler</span></p>
+        <h3>En signal som alla ser är den nya kalla listan.</h3>
+        <p>En signal som hela branschen bevakar blir en tävling om att vara snabbast, och den som är snabbast skickar generiska mejl. En nyrekryterad säljchef fick 47 nästan identiska gratulationsmejl inom en vecka. Jobbyten, rekryteringar och nyhetsbaserade signaler drabbades hårdast av mättnaden.</p>
+        <p class="src">Källor: Death to Cold Emails, <em>Signal Fatigue: Why Intent Data Stopped Working</em>; 42agency Intel, <em>Signal-Based Selling Intel Report 2026</em>.</p>
+      </div>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>motesfrekvens.csv</span></div>
+        <div class="wb">
+          <h4>Mötesfrekvens från outreach, intervall</h4>
+          <div class="range">
+            <div class="r hi"><span>First-party-signaler</span><span class="t"><i style="left:50%;width:50%"></i></span><span class="v">2–4 %</span></div>
+            <div class="r"><span>Intent-data</span><span class="t"><i style="left:12.5%;width:12.5%"></i></span><span class="v">0,5–1 %</span></div>
+          </div>
+          <div class="axis"><span>0 %</span><span>1 %</span><span>2 %</span><span>3 %</span><span>4 %</span></div>
+          <p class="note">Att stapla first-, second- och third-party-signaler korrelerar med ca 47 % bättre konvertering än signaler från en enda källa.</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 10</b><span>First-party</span></p>
+        <h3>Egna signaler ger <span style="white-space:nowrap">3–4 gånger</span> bättre utslag än köpt intent-data.</h3>
+        <p>Team som flyttade budget från tredjeparts intent-data till egen signalinfrastruktur, som webbesök, produktanvändning, mejlengagemang och jobbyten hos egna kundkontakter, rapporterade 3–4 gånger bättre pipelineutslag. Det blev årets mest konsekventa förflyttning. Bolag som definierade 5–8 egna köpsignaler slog dem som använde generiska intent-listor.</p>
+        <p class="src">Källor: Genflows, <em>Signal-Based Prospecting: The Complete 2026 Playbook</em>; DevCommX, <em>Signal-Based Selling vs Intent Data in 2026</em>; SalesTech Edition, <em>Intent Data Stops Being a Destination, Becomes a Feed</em>.</p>
+      </div>
+
+      <div class="stats">
+        <div><b>300k+</b><span>Clay-användare under 2026</span></div>
+        <div><b>3,1</b><span>miljarder dollar i värdering när Clay tog in 100 miljoner dollar</span></div>
+        <div><b>3x</b><span>mer benägen att köpa nya verktyg är en nytillträdd säljchef de första 90 dagarna</span></div>
+        <div><b>&lt;1/5</b><span>av medelstora svenska B2B-bolag har konsekvent first-party-signalinfrastruktur</span></div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 11</b><span>Sverige</span></p>
+        <h3>Här kan svenska bolag komma ikapp på veckor.</h3>
+        <p>De flesta medelstora svenska B2B-bolag har antingen dyra intent-prenumerationer som inte används, eller ingenting alls. Paradoxalt nog gör det signalområdet till ett av få där svenska bolag kan komma ikapp snabbt: first-party-infrastruktur kräver några veckors ingenjörsarbete med rätt stack, inte år av byggande.</p>
+        <p class="src">Källa: rapportens analys av svensk B2B, med stöd i Automation By Experts, <em>Clay.com AI Lead Enrichment &amp; Signal-Based Prospecting 2026</em>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- K3 -->
+<section class="ch" id="k3" data-name="Kapitel 3" style="--bg:#c90f95;--dot:#d8f000;--ink:#fff">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">K3</div><p class="run">Kapitel 3<br>HubSpot, CRM<br>och RevOps</p></div></aside>
+    <div class="main">
+      <p class="kick">Kapitel 3</p>
+      <h2>Året då CRM slutade vara en databas</h2>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 12</b><span>CRM</span></p>
+        <h3>Användare behöver inte logga in i CRM:et längre.</h3>
+        <p>Salesforce presenterade AIforce på Dreamforce som ett ”live interface layer” ovanpå sina kärnprodukter. Användarna når plattformen genom andra verktyg. HubSpot vek in Breeze i en Agentic Customer Platform, där Growth Context fångar samtal, mejl och möten automatiskt. Vid septembers slut körde HubSpot agenter i mer än hälften av sin Pro- och Enterprise-kundbas.</p>
+        <p class="src">Källor: Mountainise, <em>AI in RevOps: Agentforce, Breeze, and Autonomous Ops</em>; RevX, <em>RevOps Bulletin August/September 2026</em>; Seafoam Media, <em>October 2026 RevOps News</em>.</p>
+      </div>
+
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>salesforce-2026.md</span></div>
+        <div class="wb">
+          <h4>Salesforce i fyra steg</h4>
+          <div class="cards">
+            <div class="card"><b>01</b><h4>AIforce</h4><p>Ett gränssnittslager ovanpå Agentforce, Data 360 och Customer 360.</p></div>
+            <div class="card"><b>02</b><h4>Koa</h4><p>Den första CRM-reasoning-modellen för Agentforce, byggd med NVIDIA.</p></div>
+            <div class="card"><b>03</b><h4>Fin</h4><p>Förvärv för 3,6 miljarder dollar. Över 30 000 företag, 76 % resolution rate.</p></div>
+            <div class="card"><b>04</b><h4>Revenue Management</h4><p>Katalog, offert, avtal, order och fakturering i ett system.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>tco.csv</span></div>
+        <div class="wb">
+          <h4>Total ägandekostnad för mid-market, index Salesforce = 100</h4>
+          <div class="range">
+            <div class="r"><span>Salesforce</span><span class="t"><i style="left:0;width:100%"></i></span><span class="v">100</span></div>
+            <div class="r hi"><span>HubSpot</span><span class="t"><i style="left:40%;width:30%"></i></span><span class="v">40–70</span></div>
+          </div>
+          <div class="axis"><span>0</span><span>50</span><span>100</span></div>
+          <p class="note">HubSpots TCO ligger 30–60 % under Salesforce för mid-market när admin, integration och konsulter räknas in. Den markerade stapeln visar intervallet 40–70.</p>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 13</b><span>Headless</span></p>
+        <h3>CRM:et blir databasen. Claude blir gränssnittet.</h3>
+        <p>I stället för att öppna CRM:et skriver säljaren i Claude: ”flytta Acme AB till Negotiation och lägg till noteringen om priset”. Claude anropar CRM:ets API via MCP. API-first-plattformar som Attio och Folk vann mark under året. Det agentiska och det headless lagret är samma tanke från två håll: båda avmaterialiserar det klassiska CRM-gränssnittet.</p>
+        <p class="src">Källor: Mountainise, <em>RevOps Platform Guide: HubSpot, Salesforce, and Multi-Platform</em>; Claap, <em>Best RevOps AI tools for 2026</em>.</p>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 14</b><span>MCP</span></p>
+        <h3>MCP gick från hype till grundlager.</h3>
+        <p>Fyra separata GTM-leverantörer släppte MCP-integrationer under en enda månad hösten 2026. För en RevOps-chef betyder det att inlåsningen minskar: en Breeze-agent kan läsa Clay-data via MCP, och en Agentforce-agent kan trigga på händelser i HubSpot.</p>
+        <p class="src">Källor: Seafoam Media, <em>June 2026 RevOps News</em> och <em>October 2026 RevOps News</em>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- K4 -->
+<section class="ch" id="k4" data-name="Kapitel 4" style="--bg:#5a5300;--dot:#cfadff;--ink:#f7f2d6">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">K4</div><p class="run">Kapitel 4<br>Outbound-<br>renässansen</p></div></aside>
+    <div class="main">
+      <p class="kick">Kapitel 4</p>
+      <h2>Mejlet krympte, LinkedIn vann och personaliseringen sprack</h2>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>svarsfrekvens.csv</span></div>
+        <div class="wb">
+          <h4>Median svarsfrekvens per kanal, 2026</h4>
+          <div class="cols-chart">
+            <div><b>5,9 %</b><i style="--h:27%"></i></div>
+            <div><b>12,4 %</b><i style="--h:57%"></i></div>
+            <div class="hi"><b>21,7 %</b><i style="--h:100%"></i></div>
+          </div>
+          <div class="cols-lbl"><span>Cold email<br><small>ned från 6,3 %</small></span><span>LinkedIn<br><small>upp 14,8 %</small></span><span>Mejl + LinkedIn<br><small>2,4 gånger mejl</small></span></div>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 15</b><span>Kanaler</span></p>
+        <h3>Att välja mejl ensamt är att välja sämre svarsfrekvens.</h3>
+        <p>Mejl har inte dött, det har krympt. Multikanal med mejl och LinkedIn ligger på 21,7 % i svarsfrekvens, 2,4 gånger mer än mejl ensamt, och gapet växte under året.</p>
+        <p class="src">Källor: WarmySender, <em>State of B2B Outreach 2026</em>; Leadriver, <em>The State of B2B Outbound 2026</em>; Get Cleed, <em>Cold Email vs LinkedIn Outbound 2026</em>.</p>
+      </div>
+
+      <div class="grid2">
+        <div class="win chart">
+          <div class="bar"><i></i><i></i><i></i><span>inkorg.csv</span></div>
+          <div class="wb">
+            <h4>Inkorgsplacering</h4>
+            <ul class="bars">
+              <li class="hi"><span>SPF, DKIM och DMARC</span><span class="t"><span class="f" style="--w:94.2%"></span></span><span class="v">94,2 %</span></li>
+              <li><span>Ej autentiserad</span><span class="t"><span class="f" style="--w:72.1%"></span></span><span class="v">72,1 %</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="win chart">
+          <div class="bar"><i></i><i></i><i></i><span>linkedin-close.csv</span></div>
+          <div class="wb">
+            <h4>Close rate för LinkedIn-leads</h4>
+            <ul class="bars">
+              <li class="hi"><span>Inbound</span><span class="t"><span class="f" style="--w:100%"></span></span><span class="v">14,6 %</span></li>
+              <li><span>Outbound</span><span class="t"><span class="f" style="--w:11.6%"></span></span><span class="v">1,7 %</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 16</b><span>Deliverability</span></p>
+        <h3>Deliverability är inte längre setup. Det är engineering.</h3>
+        <p>Google och Microsoft skärpte autentiseringskraven igen. Deliverability har gått från en engångsuppgift för IT till en kvartalsvis ingenjörsdisciplin. Team utan en teknisk resurs med deliverability-ansvar såg sin pipeline försämras systematiskt under året.</p>
+        <p class="src">Källor: Starr Conspiracy, <em>B2B Outbound Sales Trends 2026</em>; Well Met, <em>Email Deliverability Drops: LinkedIn Outreach Data 2026</em>.</p>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 17</b><span>LinkedIn</span></p>
+        <h3>På LinkedIn är volymen död.</h3>
+        <p>Personaliserade LinkedIn-meddelanden når upp till 39 % positiv svarsfrekvens, men algoritmen 360Brew slår ned på konton med hög andel utgående aktivitet. De som vinner skickar 15–25 meddelanden per konto och dag och engagerar sig i prospektens innehåll först. De som skickade 100–200 förfrågningar per dag fick sina konton begränsade. Mönstret som vinner: connect, värde, sedan fråga.</p>
+        <p class="src">Källor: Expandi och Belkins data för 2026; Martal, 2026 (inbound 14,6 % mot outbound 1,7 %); LinkedInsider, <em>Is Cold Email Dying? The 2026 B2B Shift</em>.</p>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 18</b><span>AI-text</span></p>
+        <h3>När alla personaliserar med AI blir personligt det nya generiska.</h3>
+        <p>AI har gjort det trivialt att skriva mejl som refererar en LinkedIn-aktivitet och en färsk finansieringsrunda. Ett sådant mejl är inte personligt när 47 andra redan har refererat samma runda. Differentieringen har flyttat från textens personlighet till signalens verkliga relevans.</p>
+        <p class="src">Källor: Revenue CXO, <em>Outbound Sales Strategy for B2B: What Works in 2026</em>; GTME Agency, <em>Outbound Sales Strategy: The Complete Guide for B2B Teams in 2026</em>.</p>
+      </div>
+
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>svenska-nyanser.md</span></div>
+        <div class="wb">
+          <h4>Svenska nyanser</h4>
+          <ul class="check">
+            <li><span><b>Konsensusdrivna köpare</b> gör i snitt 4–6 kontaktpunkter före ett första samtal. Enkla sekvenser presterar inte.</span></li>
+            <li><span><b>Generiska mallar misslyckas.</b> Specifika branschsignaler, finansiering och teknikbyten konverterar.</span></li>
+            <li><span><b>Förtroendesignaler väger tyngre:</b> kundcase, referenskunder och G2-recensioner. Bygg dem systematiskt.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- K5 -->
+<section class="ch" id="k5" data-name="Kapitel 5" style="--bg:#efe5d1;--dot:#e2531a;--ink:#1c1712">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">K5</div><p class="run">Kapitel 5<br>Stacken för<br>svensk B2B 2027</p></div></aside>
+    <div class="main">
+      <p class="kick">Kapitel 5</p>
+      <h2>Sju beslut för en ny GTM-chef i januari 2027</h2>
+      <div class="cards">
+        <div class="card"><b>1</b><h4>CRM</h4><p>HubSpot, Salesforce eller API-first som Attio och Folk. Det viktiga är arkitekturen: lever säljarna i CRM:et, eller anropar Claude det åt dem?</p></div>
+        <div class="card"><b>2</b><h4>Data-orkestrering</h4><p>Clay. Utbilda ert eget team i stället för att outsourca. Det är en plattform, inte en tjänst.</p></div>
+        <div class="card"><b>3</b><h4>Outreach</h4><p>Multikanal först. Kopplingen till signaler och CRM betyder mer än vilket verktyg som skickar.</p></div>
+        <div class="card"><b>4</b><h4>AI och agenter</h4><p>Claude för egna agenter, Breeze eller Agentforce för färdiga. Claude som verktyg, inte som ersättare.</p></div>
+        <div class="card"><b>5</b><h4>Samtalsanalys</h4><p>Gong, eller Fireflies för mindre budget. Koppla samtalsdatan till Clay och CRM.</p></div>
+        <div class="card"><b>6</b><h4>LinkedIn</h4><p>Sales Navigator som grund, plus automation efter teamstorlek och risktolerans.</p></div>
+        <div class="card"><b>7</b><h4>Kompletta plattformar</h4><p>För team under 10 personer: en AI-first-workspace som Swan samlar flera lager under ett tak.</p></div>
+      </div>
+
+      <div class="claim">
+        <p class="lbl"><b>Påstående 19</b><span>Exekvering</span></p>
+        <h3>En medioker sekvens med bra signaler slår en fantastisk med dåliga.</h3>
+        <p>Valet av verktyg för att skicka spelar mindre roll än att det är kopplat till signalinfrastrukturen och CRM-aktiviteten. En ren mejlstrategi med en kanal tappar systematiskt mark, oavsett vilket verktyg som sitter bakom.</p>
+        <p class="src">Källor: Alice Labs, <em>Bästa AI-verktyg för försäljning i Sverige 2026</em>; Salesdrive, <em>Säljstrategi B2B 2026</em>.</p>
+      </div>
+
+      <div class="win chart">
+        <div class="bar"><i></i><i></i><i></i><span>budget.csv</span></div>
+        <div class="wb">
+          <h4>Årlig budget för en modern säljstack, organisation på 15 personer</h4>
+          <div class="range">
+            <div class="r hi"><span>Säljstack per år</span><span class="t"><i style="left:20.8%;width:29.2%"></i></span><span class="v">250–600 tkr</span></div>
+            <div class="r"><span>En GTM engineer, anställd</span><span class="t"><i style="left:66.7%;width:33.3%"></i></span><span class="v">800–1 200 tkr</span></div>
+          </div>
+          <div class="axis"><span>0</span><span>300 tkr</span><span>600 tkr</span><span>900 tkr</span><span>1,2 mkr</span></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="win">
+          <div class="bar"><i></i><i></i><i></i><span>eu-krav.md</span></div>
+          <div class="wb">
+            <h4>EU-datahemvist: fem krav vid utvärdering</h4>
+            <ul class="check">
+              <li><span>Tjänst med DPA och SOC 2 Type 2 eller motsvarande.</span></li>
+              <li><span>EU-datahemvist eller dokumenterad datastyrning.</span></li>
+              <li><span>Integration med HubSpot, Salesforce eller Pipedrive.</span></li>
+              <li><span>Aktiv närvaro på svensk marknad eller svenska enterprise-kunder.</span></li>
+              <li><span>Transparent prissättning utan ”contact sales”-mur.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="claim" style="border-top-color:var(--ink);align-self:start">
+          <p class="lbl"><b>Påstående 20</b><span>PLG</span></p>
+          <h3>PQL är den första självlärande loopen ett produktbolag stänger.</h3>
+          <p>Hybridmodellen med PLG för self-serve och sälj för enterprise och expansion är standarden bland svenska SaaS-bolag. Bygg PQL-definitionen i CRM, trigga säljkontakt automatiskt och mät konvertering per triggertyp.</p>
+          <p class="src">Källor: Narvora, <em>SaaS-säljstrategi för B2B 2026</em>; Branscher, <em>Svenska SaaS-bolag 2026</em>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REKOMMENDATIONER -->
+<section class="ch dk" id="rek" data-name="Rekommendationer" style="--bg:#0a1020;--dot:#d8f000;--ink:#eef3fb">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">05</div><p class="run">Fem rekommendationer<br>för 2027</p></div></aside>
+    <div class="main">
+      <p class="kick">Slutsats</p>
+      <h2>Fem saker att göra på måndag morgon</h2>
+      <ol class="exec" style="grid-template-columns:minmax(0,1fr)">
+        <li><b>1</b><h4>Bygg first-party-signalinfrastruktur innan ni köper mer intent-data</h4><p>Flytta budgeten från intent-prenumerationer till en Clay-uppsättning som kopplar era egna webbesök, produktaktivitet, mejlengagemang och CRM-data till outreach. Den enskilt högsta ROI-rörelsen för Q1 2027.</p></li>
+        <li><b>2</b><h4>Välj en CRM-agent och pilotera i 90 dagar</h4><p>En agent, ett konkret flaskhalsproblem, 90 dagar. Mät frigjord tid, tillkommen pipeline och kostnad. Lyckas den, skala. Annars, prova nästa.</p></li>
+        <li><b>3</b><h4>Gör LinkedIn till huvudkanal för outbound</h4><p>Multikanal är fortfarande standard, men LinkedIn ska vara den primära relationskanalen med mejl och telefon som stöd: engagera, connect, ge värde, fråga.</p></li>
+        <li><b>4</b><h4>Gör deliverability till en kvartalsvis ingenjörsdisciplin</h4><p>Granska varje kvartal, mät inkorgsplacering per domän och separera varumärkesdomän från outreachdomän.</p></li>
+        <li><b>5</b><h4>Lär teamet att AI är ett verktyg, inte magi</h4><p>En halvdagsutbildning per kvartal där teamet arbetar praktiskt med AI-verktygen tillsammans med någon som vet var fallgroparna finns.</p></li>
+      </ol>
+      <div class="claim" style="max-width:none">
+        <p class="lbl"><b>Påstående 21</b><span>Framåt</span></p>
+        <h3>De som bygger rätt under 2027 skapar ett försprång som är svårt att hinna ikapp.</h3>
+        <p>2026 var en brytpunkt. De som väntar kommer att märka att utrymmet bakom dem har stängts.</p>
+        <p class="src">Källa: rapportens slutsats.</p>
+      </div>
+      <div class="win" style="max-width:640px">
+        <div class="bar"><i></i><i></i><i></i><span>prata-rapport.md</span></div>
+        <div class="wb">
+          <div class="face"><img src="../niklas-talar.jpg" alt="Niklas Gustavsson föreläser" style="object-position:50% 15%"><div><h4>Vill du gå igenom rapporten?</h4><p style="font-size:15px;opacity:.88">Boka 30 minuter med Niklas Gustavsson, GTM engineer, så pratar vi om vad trenderna betyder för er.</p></div></div>
+          <div class="btns"><a class="btn" href="https://cal.com/niklas-gustavsson-oec6fh/30min" target="_blank" rel="noopener">Boka ett möte</a><a class="btn ghost" href="/">Till gtmengineer.se</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KÄLLOR -->
+<section class="ch" id="kallor" data-name="Källor" style="--bg:#efe5d1;--dot:#e2531a;--ink:#1c1712">
+  <div class="wrap">
+    <aside class="side"><div class="sticky"><div class="num">06</div><p class="run">Källor och<br>referenser</p></div></aside>
+    <div class="main">
+      <p class="kick">Källor och referenser</p>
+      <h2>38 källor</h2>
+      <p style="max-width:64ch;opacity:.9">Rapporten bygger på publik research publicerad under 2026. Källorna listas i den ordning de används.</p>
+      <div class="refs">
+        <div><h4>Begreppen och GTM engineering</h4><ul><li>TechTree, <em>The rise of the GTM Engineer in Europe</em> (juni 2026), n=492</li><li>Reforge och Brian Balfour om growth loops</li></ul></div>
+        <div><h4>Kapitel 1: AI-agenter</h4><ul><li>Mutiny, <em>The best AI agents for B2B sales in 2026: What’s real vs. hype</em></li><li>Landbase, <em>Top AI Agents for Go-to-Market Strategies (2026)</em></li><li>11x.ai, <em>10 Best AI SDR Agents for B2B Sales Teams in 2026</em></li><li>Seafoam Media, <em>September 2026 RevOps News: AI Spend vs. Returns</em></li><li>HeyReach, <em>The Best AI Agents for GTM Engineering (Your 2026 Stack Guide)</em></li><li>Mutiny, <em>AI sales agents: The 2026 category guide</em></li></ul></div>
+        <div><h4>Kapitel 2: Signalbaserad försäljning</h4><ul><li>42agency Intel, <em>Signal-Based Selling Intel Report 2026</em></li><li>Death to Cold Emails, <em>Signal Fatigue: Why Intent Data Stopped Working</em></li><li>Genflows, <em>Signal-Based Prospecting: The Complete 2026 Playbook</em></li><li>SalesTech Edition, <em>Intent Data Stops Being a Destination, Becomes a Feed</em></li><li>DevCommX, <em>Signal-Based Selling vs Intent Data in 2026</em></li><li>LoudScale, <em>Signal-Based Selling: 8 Platforms Changing How B2B Teams Find Customers</em></li><li>Automation By Experts, <em>Clay.com AI Lead Enrichment &amp; Signal-Based Prospecting 2026</em></li><li>Artisan, <em>The best buyer intent data and sales signal tools in 2026</em></li><li>Jolly Marketer, <em>Intent Signals Clay Meetings: Top 4 Types 2026</em></li></ul></div>
+        <div><h4>Kapitel 3: HubSpot, CRM och RevOps</h4><ul><li>Mountainise, <em>RevOps Platform Guide: HubSpot, Salesforce, and Multi-Platform</em></li><li>Mountainise, <em>AI in RevOps: Agentforce, Breeze, and Autonomous Ops</em></li><li>Seafoam Media, <em>June 2026 RevOps News</em></li><li>Seafoam Media, <em>October 2026 RevOps News</em></li><li>RevX, <em>RevOps Bulletin August/September 2026</em></li><li>Claap, <em>Best RevOps AI tools for 2026</em></li></ul></div>
+        <div><h4>Kapitel 4: Outbound</h4><ul><li>Starr Conspiracy, <em>B2B Outbound Sales Trends 2026</em></li><li>WarmySender, <em>State of B2B Outreach 2026: Key Trends and Data Points</em></li><li>Well Met, <em>Email Deliverability Drops: LinkedIn Outreach Data 2026</em></li><li>LinkedInsider, <em>Is Cold Email Dying? The 2026 B2B Shift</em></li><li>Leadriver, <em>The State of B2B Outbound 2026</em></li><li>Get Cleed, <em>Cold Email vs LinkedIn Outbound 2026</em></li><li>Revenue CXO, <em>Outbound Sales Strategy for B2B: What Works in 2026</em></li><li>GTME Agency, <em>Outbound Sales Strategy: The Complete Guide for B2B Teams in 2026</em></li></ul></div>
+        <div><h4>Kapitel 5: Stacken för svensk B2B</h4><ul><li>Alice Labs, <em>Bästa AI-verktyg för försäljning i Sverige 2026</em></li><li>Narvora, <em>SaaS-säljstrategi för B2B 2026: Från PLG till enterprise-sales</em></li><li>SyncGTM, <em>7 Best GTM Agencies in Sweden for Nordic B2B (2026)</em></li><li>SyncGTM, <em>8 Best Sales Agencies in Sweden for Nordic B2B Sales</em></li><li>Topvisible, <em>B2B Marknadsföring: 23 trender inför 2026</em></li><li>Salesdrive, <em>Säljstrategi B2B 2026: Trender och metoder</em></li><li>Branscher, <em>Svenska SaaS-bolag 2026</em></li></ul></div>
+      </div>
+      <p class="run">GTM Engineering och GTM Loops · Årsrapport 2026 · Publicerad i december 2026 · Återgivning uppmuntras med källa.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><span>GTM_Report_2026 · gtmengineer.se</span><span><a href="/">&larr; Till startsidan</a> · <a href="https://mindwile.com" target="_blank" rel="noopener">mindwile.com</a></span></footer>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // kapitelnavigering och headerfärger
+  const secs=[...document.querySelectorAll('.ch')],nav=document.getElementById('dots');
+  nav.innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="${s.dataset.name}"></a>`).join('');
+  const links=[...nav.children],root=document.documentElement.style;
+  const setTop=s=>{const cs=getComputedStyle(s);root.setProperty('--hbg',cs.getPropertyValue('--bg'));root.setProperty('--hink',cs.getPropertyValue('--ink'));root.setProperty('--hdot',cs.getPropertyValue('--dot'));links.forEach((a,i)=>a.classList.toggle('on',secs[i]===s))};
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)setTop(e.target)},{rootMargin:'-30% 0px -65% 0px'});
+  secs.forEach(s=>io.observe(s));setTop(secs[0]);
+
+  // prickdiagram: titulerade, skuggbyggare, bredare pool (1 prick = 500 personer)
+  const W=[['492','titulerade GTM engineers',492,true],['16 900','skuggbyggare som gör jobbet under annan titel (34 per titulerad)',16900,false],['61 000','i bredare RevOps, SalesOps och MarketingOps (124 gånger)',61000,false]];
+  document.getElementById('waffle').innerHTML=W.map(([n,t,v,hi])=>`<div class="row${hi?' hi':''}"><div><b>${n}</b><span>${t}</span></div><div class="d" role="img" aria-label="${n} personer">${'<i></i>'.repeat(Math.max(1,Math.round(v/500)))}</div></div>`).join('');
+
+  // donuts
+  document.querySelectorAll('.donut .fg').forEach(c=>{const L=2*Math.PI*45;c.style.strokeDasharray=L;c.style.strokeDashoffset=L;c.dataset.off=L*(1-c.dataset.p/100)});
+  // animera diagram när de syns
+  const show=el=>{el.classList.add('in');el.querySelectorAll('.donut .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off)};
+  const charts=document.querySelectorAll('.chart');
+  if(reduce)charts.forEach(show);else{const co=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){show(e.target);co.unobserve(e.target)}},{threshold:.25});charts.forEach(c=>co.observe(c))}
+
+  // interaktiv prickfigur på omslaget
+  const cv=document.querySelector('canvas[data-shape="loop"]');
+  if(cv){
+    const ctx=cv.getContext('2d');let pts=[],Wd=0,Ht=0,st=9,mx=-1e4,my=-1e4,col='#000',on=true;
+    const seed=n=>()=>(n=n*16807%2147483647)/2147483647;
+    const build=()=>{Wd=cv.clientWidth;Ht=cv.clientHeight;if(!Wd||!Ht)return;const dpr=Math.min(devicePixelRatio||1,2);cv.width=Wd*dpr;cv.height=Ht*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);st=Wd<420?7:9;
+      const o=document.createElement('canvas');o.width=Wd;o.height=Ht;const c=o.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,Wd,Ht);
+      const R=Math.min(Wd,Ht)*.45,cx=Wd/2,cy=Ht/2;c.strokeStyle='#888';c.lineWidth=12;c.beginPath();c.arc(cx,cy,R,-Math.PI*.35,Math.PI*1.45);c.stroke();
+      const a=Math.PI*1.45,ax=cx+R*Math.cos(a),ay=cy+R*Math.sin(a);c.fillStyle='#888';c.save();c.translate(ax,ay);c.rotate(a+Math.PI/2);c.beginPath();c.moveTo(0,-R*.13);c.lineTo(R*.11,R*.02);c.lineTo(-R*.11,R*.02);c.closePath();c.fill();c.restore();
+      const f=Math.min(Wd*.26,Ht*.3);c.font=`700 ${f}px "Space Grotesk",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('GTM',cx,cy);
+      
+      const d=c.getImageData(0,0,Wd,Ht).data,r=seed(9);pts=[];
+      for(let y=st/2;y<Ht;y+=st)for(let x=st/2;x<Wd;x+=st){const v=d[((y|0)*Wd+(x|0))*4];if(v>40)pts.push({tx:x,ty:y,x:reduce?x:Wd/2+(r()-.5)*Wd*1.4,y:reduce?y:Ht/2+(r()-.5)*Ht*1.4,vx:0,vy:0,s:v/255,ph:r()*6.28})}
+      col=getComputedStyle(cv.closest('.ch')).getPropertyValue('--dot').trim();draw()};
+    const draw=()=>{const b=st*.44;ctx.clearRect(0,0,Wd,Ht);ctx.fillStyle=col;ctx.beginPath();for(const p of pts){const r=b*(.4+.6*p.s);ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,6.283)}ctx.fill()};
+    const step=t=>{const R=Math.max(70,Wd*.12),R2=R*R;for(const p of pts){const wx=p.tx+Math.sin(t*.0012+p.ph)*.8,wy=p.ty+Math.cos(t*.001+p.ph)*.8;p.vx+=(wx-p.x)*.06;p.vy+=(wy-p.y)*.06;const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<R2&&d2>.01){const d=Math.sqrt(d2),k=(1-d/R)*5.5;p.vx+=dx/d*k;p.vy+=dy/d*k}p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy}draw()};
+    new ResizeObserver(build).observe(cv);document.fonts&&document.fonts.ready.then(build);
+    if(!reduce){cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.addEventListener('pointerleave',()=>{mx=my=-1e4});
+      new IntersectionObserver(es=>{on=es[0].isIntersecting},{rootMargin:'100px'}).observe(cv);
+      const loop=t=>{if(on&&pts.length)step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+  }
+}
+</script>
+</body>
+</html>

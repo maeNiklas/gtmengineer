@@ -7,7 +7,7 @@
 <meta name="description" content="Niklas Gustavsson, GTM engineer. Mitt 2026 i Clay i siffror: 328 aktiva dagar, 350 333 rader, 272 628 AI-datapunkter och 36 lärdomar om GTM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@100,900&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE a personal year-in-review poster series: bold, playful, proud, still precise
    IDEA a scrolling stack of "screens" from a year in a GTM tool, each one a printed dot-matrix poster
@@ -23,9 +23,13 @@ h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter
 p{margin:0}
 a{color:inherit}
 .hdr{position:sticky;top:0;z-index:10}
-.mw{display:flex;align-items:center;justify-content:flex-end;gap:12px;height:40px;padding:0 max(3vw,16px);background:#141414;color:#fff;font:500 14.5px Inter,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden}
+.mw{display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;padding:0 max(3vw,16px);background:#141414;color:#fff;font:500 14.5px Inter,sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden}
 .mw b{font:700 14px "Space Grotesk",sans-serif;background:#d3dc00;color:#141414;border-radius:999px;padding:3px 12px;transition:background .2s}
-.mw:hover b,.mw:focus-visible b{background:#fff}
+.mw a{text-decoration:none;color:#fff}
+.mw .pill:hover b,.mw .pill:focus-visible b{background:#fff}
+.mw .rl{display:inline-flex;align-items:center;gap:9px;font:500 13.5px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.03em}
+.mw .rl i{font:600 11px Inter,sans-serif;font-style:normal;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid #d3dc00;color:#d3dc00;border-radius:999px;padding:2px 8px}
+.mw .rl:hover{text-decoration:underline}
 .mw:focus-visible{outline-offset:-3px}
 .top{height:64px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 max(3vw,16px);background:var(--hbg,#d3dc00);color:var(--hink,#141414);border-bottom:1px solid color-mix(in srgb,var(--hink,#141414) 18%,transparent);transition:background .4s,color .4s}
 .tag{font:700 17px "Space Grotesk",sans-serif;letter-spacing:-.01em;color:var(--hdot,#d21aa8);-webkit-text-stroke:4px var(--hink,#141414);paint-order:stroke fill;text-decoration:none;white-space:nowrap}
@@ -98,13 +102,13 @@ a{color:inherit}
 #lardomar .win{--dot:var(--ac)}
 footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.m{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.c.r{grid-row:1;grid-column:2}.fig{height:420px}.stats{align-items:flex-start;text-align:left}.cols{min-height:0}}
-@media(max-width:640px){.nodes span{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:10.5px}.hub b{font-size:40px}.top{grid-template-columns:auto 1fr;padding:0 16px}.top .yr{display:none}.dots{justify-self:end}.dots a{width:18px}.dots a::before{width:9px;height:9px}.cols{grid-template-columns:minmax(0,1fr)}.c.r{grid-column:1;grid-row:3}.m{grid-row:2;padding:12px 8px}.fig{height:340px}.c{padding:32px 16px}.stats{flex-direction:row;flex-wrap:wrap;gap:16px 28px}.src.end{align-self:flex-start;text-align:left}}
+@media(max-width:640px){.mw .rl i{display:none}.mw .rl{font-size:12.5px}.nodes span{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:10.5px}.hub b{font-size:40px}.top{grid-template-columns:auto 1fr;padding:0 16px}.top .yr{display:none}.dots{justify-self:end}.dots a{width:18px}.dots a::before{width:9px;height:9px}.cols{grid-template-columns:minmax(0,1fr)}.c.r{grid-column:1;grid-row:3}.m{grid-row:2;padding:12px 8px}.fig{height:340px}.c{padding:32px 16px}.stats{flex-direction:row;flex-wrap:wrap;gap:16px 28px}.src.end{align-self:flex-start;text-align:left}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.dots a::before{transition:none}}
 </style>
 </head>
 <body>
 <div class="hdr">
-<a class="mw" aria-label="Besök mindwile.com" href="https://mindwile.com" target="_blank" rel="noopener"><b>mindwile.com &#8599;</b></a>
+<div class="mw"><a class="rl" href="/GTM_Report_2026/"><i>Ny rapport</i>GTM_Report_2026 &rarr;</a><a class="pill" aria-label="Besök mindwile.com" href="https://mindwile.com" target="_blank" rel="noopener"><b>mindwile.com &#8599;</b></a></div>
 <header class="top">
   <a class="tag" href="#start">gtmengineer.se</a>
   <nav class="dots" aria-label="Vyer" id="dots"></nav>
