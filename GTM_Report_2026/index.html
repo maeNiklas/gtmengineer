@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTM_Report_2026 · GTM Engineering, internationella trender för svensk B2B 2027</title>
+<title>GTM_Report_2026 · Årsrapport om utvecklingen av GTM i B2B</title>
 <meta name="description" content="Årsrapport 2026: GTM Engineering. Internationella trender och deras möjliga betydelse för svensk B2B 2027. Diagram, påståenden och källor.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,7 +161,8 @@ a{color:inherit}
 .cover .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100svh - 104px)}
 .cover .l{padding:clamp(28px,4vw,64px) clamp(16px,3.4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;border-right:1px solid var(--line)}
 .cover h1{font-size:clamp(46px,6.6vw,96px);letter-spacing:-.04em}
-.cover h1 em{font-style:normal;color:var(--dot);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.cover h1 em{font-style:normal;color:var(--dot)}
+.cov-kick{font:700 clamp(18px,1.6vw,22px)/1.3 "Space Grotesk",sans-serif;color:var(--dot);letter-spacing:-.01em}
 .badge{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font:500 12.5px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
 .badge i{width:9px;height:9px;border-radius:50%;background:var(--dot)}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
@@ -198,20 +199,21 @@ footer a{color:#d3dc00}
   <header class="top">
     <a class="tag" href="/">gtmengineer.se</a>
     <nav class="dots" aria-label="Rapportens kapitel" id="dots"></nav>
-    <span class="rep">Rapport · GTM_Report_2026</span>
+    <span class="rep">Årsrapport 2026 · GTM i B2B</span>
   </header>
 </div>
 
 <main>
 
 <!-- OMSLAG -->
-<section class="ch cover" id="omslag" data-name="Omslag" style="--bg:#d3dc00;--dot:#d21aa8;--ink:#141414">
+<section class="ch cover" id="omslag" data-name="Omslag" style="--bg:#1f2bd6;--dot:#d8f000;--ink:#ffffff">
   <div class="wrap">
     <div class="l">
-      <span class="badge"><i></i>Årsrapport · GTM_Report_2026</span>
+      <span class="badge"><i></i>Årsrapport 2026 · GTM_Report_2026</span>
       <div style="display:flex;flex-direction:column;gap:20px">
-        <h1>GTM <em>Engineering</em></h1>
-        <p class="ingress">Internationella trender och deras möjliga betydelse för svensk B2B 2027.</p>
+        <p class="cov-kick">Årsrapport om utvecklingen av GTM i B2B</p>
+        <h1>GTM <em>Engineering</em> 2026</h1>
+        <p class="ingress">Så utvecklades go-to-market för B2B-affärsprocesser under 2026: internationella trender och vad de kan betyda för svensk B2B 2027.</p>
         <p style="max-width:52ch;opacity:.85">En analys av året då B2B-säljmotorn blev en teknisk disciplin: signaldrivna loopar, agentiska plattformar och orkestrerad GTM engineering.</p>
       </div>
       <div class="meta">
@@ -220,10 +222,10 @@ footer a{color:#d3dc00}
         <div><b>21</b><span>påståenden</span></div>
         <div><b>38</b><span>källor</span></div>
       </div>
-      <p class="run">Publicerad 28 december 2026 · gtmengineer.se</p>
+      <p class="run">Årsrapport · Utgåva 2026 · Publicerad 28 december 2026 · gtmengineer.se</p>
     </div>
     <div class="r">
-      <div class="fig"><canvas data-shape="loop" aria-label="Prickfigur: en självlärande loop runt texten GTM"></canvas></div>
+      <div class="fig"><canvas data-shape="loop" aria-label="Prickfigur: en självlärande loop runt årtalet 2026"></canvas></div>
       <p class="hint">Dra muspekaren genom figuren</p>
     </div>
   </div>
@@ -995,7 +997,7 @@ footer a{color:#d3dc00}
       const o=document.createElement('canvas');o.width=Wd;o.height=Ht;const c=o.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,Wd,Ht);
       const R=Math.min(Wd,Ht)*.45,cx=Wd/2,cy=Ht/2;c.strokeStyle='#888';c.lineWidth=12;c.beginPath();c.arc(cx,cy,R,-Math.PI*.35,Math.PI*1.45);c.stroke();
       const a=Math.PI*1.45,ax=cx+R*Math.cos(a),ay=cy+R*Math.sin(a);c.fillStyle='#888';c.save();c.translate(ax,ay);c.rotate(a+Math.PI/2);c.beginPath();c.moveTo(0,-R*.13);c.lineTo(R*.11,R*.02);c.lineTo(-R*.11,R*.02);c.closePath();c.fill();c.restore();
-      const f=Math.min(Wd*.26,Ht*.3);c.font=`700 ${f}px "Space Grotesk",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('GTM',cx,cy);
+      const f=Math.min(Wd*.21,Ht*.26);c.font=`700 ${f}px "Space Grotesk",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('2026',cx,cy);
       
       const d=c.getImageData(0,0,Wd,Ht).data,r=seed(9);pts=[];
       for(let y=st/2;y<Ht;y+=st)for(let x=st/2;x<Wd;x+=st){const v=d[((y|0)*Wd+(x|0))*4];if(v>40)pts.push({tx:x,ty:y,x:reduce?x:Wd/2+(r()-.5)*Wd*1.4,y:reduce?y:Ht/2+(r()-.5)*Ht*1.4,vx:0,vy:0,s:v/255,ph:r()*6.28})}
