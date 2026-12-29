@@ -103,7 +103,17 @@ a{color:inherit}
 footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw,16px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 @media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.m{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.c.r{grid-row:1;grid-column:2}.fig{height:420px}.stats{align-items:flex-start;text-align:left}.cols{min-height:0}}
 @media(max-width:640px){.mw .rl i{display:none}.mw .rl{font-size:12.5px}.nodes span{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:10.5px}.hub b{font-size:40px}.top{grid-template-columns:auto 1fr;padding:0 16px}.top .yr{display:none}.dots{justify-self:end}.dots a{width:18px}.dots a::before{width:9px;height:9px}.cols{grid-template-columns:minmax(0,1fr)}.c.r{grid-column:1;grid-row:3}.m{grid-row:2;padding:12px 8px}.fig{height:340px}.c{padding:32px 16px}.stats{flex-direction:row;flex-wrap:wrap;gap:16px 28px}.src.end{align-self:flex-start;text-align:left}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.dots a::before{transition:none}}
+@media(min-width:1001px){#start .wb img{aspect-ratio:16/9}#start h1{font-size:clamp(36px,3.4vw,52px)!important}}
+/* bildspel: nästa-knapp och räknare */
+.next{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 8px 0 18px;border:0;border-radius:999px;background:var(--hink,#141414);color:var(--hbg,#d3dc00);font:600 14.5px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);transition:background .4s,color .4s,opacity .3s}
+.next .n{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;opacity:.8}
+.next .ar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--hdot,#d21aa8);color:var(--hink,#141414)}
+.next .ar svg{animation:nudge 1.6s ease-in-out infinite}
+.next.up .ar svg{transform:rotate(180deg);animation:none}
+.next:focus-visible{outline:3px solid var(--hdot,#d21aa8);outline-offset:3px}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(max-width:640px){.next{height:42px;font-size:13.5px;bottom:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.top,.dots a::before,.next{transition:none}.next .ar svg{animation:none}}
 </style>
 </head>
 <body>
@@ -399,6 +409,39 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
     const loop=t=>{for(const f of figs)if(f.on&&f.pts.length)f.step(t);requestAnimationFrame(loop)};requestAnimationFrame(loop);
   }
   document.fonts&&document.fonts.ready.then(()=>figs.forEach(f=>f.build()));
+}
+</script>
+<button class="next" id="next" type="button"><span class="t">Bläddra nedåt</span><span class="n" id="next-n">01 / 09</span><span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span></button>
+<script>
+// Bildspel: på dator byter hjulet, piltangenterna och knappen en hel bild i taget.
+{
+  const secs=[...document.querySelectorAll('.scr')],btn=document.getElementById('next'),num=document.getElementById('next-n'),label=btn.querySelector('.t');
+  const TOP=104,mq=matchMedia('(min-width:1001px) and (min-height:600px)'),still=matchMedia('(prefers-reduced-motion: reduce)');
+  const pad=n=>String(n).padStart(2,'0');
+  const cur=()=>{let i=0;secs.forEach((s,k)=>{if(s.getBoundingClientRect().top<=TOP+innerHeight*.35)i=k});return i};
+  let busy=0,last=0;
+  const go=i=>{i=Math.max(0,Math.min(secs.length-1,i));busy=performance.now()+(still.matches?150:800);scrollTo({top:secs[i].offsetTop-TOP,behavior:still.matches?'auto':'smooth'})};
+  const update=()=>{const i=cur(),end=i===secs.length-1;num.textContent=pad(i+1)+' / '+pad(secs.length);label.textContent=end?'Till början':'Bläddra nedåt';btn.classList.toggle('up',end);btn.setAttribute('aria-label',end?'Till första bilden':'Nästa bild: '+secs[i+1].dataset.name)};
+  btn.addEventListener('click',()=>{const i=cur();go(i===secs.length-1?0:i+1)});
+  addEventListener('scroll',update,{passive:true});update();
+  // får man gå vidare? bara när bilden är visad till sin kant i den riktningen
+  const atEdge=(dir)=>{const r=secs[cur()].getBoundingClientRect();return dir>0?r.bottom<=innerHeight+4:r.top>=TOP-4};
+  addEventListener('wheel',e=>{
+    if(!mq.matches||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
+    const dir=Math.sign(e.deltaY),now=performance.now(),gap=now-last;last=now;
+    if(!dir)return;
+    if(now<busy){e.preventDefault();busy=Math.max(busy,now+120);return}  // ta slut på trackpadens efterrörelse
+    if(!atEdge(dir))return;                                           // lång bild: scrolla vidare inuti den
+    e.preventDefault();
+    if(gap<60&&now<busy+400)return;
+    go(cur()+dir);
+  },{passive:false});
+  addEventListener('keydown',e=>{
+    if(!mq.matches||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+    const k=e.key,dir=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0;
+    if(k==='Home'){e.preventDefault();go(0);return}if(k==='End'){e.preventDefault();go(secs.length-1);return}
+    if(!dir||!atEdge(dir))return;e.preventDefault();if(performance.now()>busy)go(cur()+dir);
+  });
 }
 </script>
 </body>
