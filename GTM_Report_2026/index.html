@@ -190,9 +190,23 @@ footer a{color:#d3dc00}
 :focus-visible{outline:3px solid var(--dot);outline-offset:3px}
 @media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.side{border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}.side .sticky{position:static;flex-direction:row;align-items:flex-end;gap:18px;flex-wrap:wrap}.num{font-size:84px}.cover .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.cover .l{border-right:0}.cover .r{border-top:1px solid var(--line)}.fig{height:420px}.grid3{grid-template-columns:minmax(0,1fr)}.exec{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){body{font-size:16px}.top{grid-template-columns:auto 1fr;padding:0 16px}.top .rep{display:none}.dots{justify-self:end}.dots a{width:13px}.dots a::before{width:7px;height:7px}.grid2,.refs,.loopfig{grid-template-columns:minmax(0,1fr)}.bars li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.bars .t{grid-column:1/-1;grid-row:2}.range .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.range .t{grid-column:1/-1;grid-row:2}.axis{padding-left:0;padding-right:0}.waf .row{grid-template-columns:minmax(0,1fr)}.layers li{grid-template-columns:34px minmax(0,1fr)}.layers span{grid-column:2}.meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0}.fig{height:330px}.mw .back{font-size:13px}.toc li a{grid-template-columns:52px minmax(0,1fr)}.toc span{display:none}.cols-chart{height:200px}}
+/* prata om rapporten: knapp i headern och kort som fälls ut */
+.top .tr{justify-self:end;display:flex;align-items:center;gap:18px}
+.talk{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;border:2px solid var(--hink,#141414);background:var(--hink,#141414);color:var(--hbg,#d3dc00);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .4s,color .4s,border-color .4s}
+.talk:hover,.talk[aria-expanded=true]{background:var(--hdot,#d21aa8);border-color:var(--hdot,#d21aa8);color:var(--hink,#141414)}
+.talk:focus-visible{outline:3px solid var(--hdot,#d21aa8);outline-offset:3px}
+.talk-card{--bg:#0a1020;--dot:#d8f000;--ink:#eef3fb;--wbg:#141b2e;--wline:rgba(238,243,251,.22);color:var(--ink);position:absolute;top:calc(100% + 10px);right:max(3vw,16px);width:min(460px,calc(100vw - 32px));box-shadow:0 30px 70px -24px rgba(0,0,0,.75);transform-origin:top right;animation:talkin .28s cubic-bezier(.2,.7,.2,1)}
+.talk-card .bar{position:relative}.talk-card .face img{flex:none}
+.talk-card .x{margin-left:auto;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--ink);font:400 24px/1 Inter,sans-serif;cursor:pointer}
+.talk-card .x:hover{background:var(--wline)}
+.talk-card .btn{background:var(--dot);color:#0a1020}.talk-card .btn:hover{background:#fff}
+.talk-card .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+@keyframes talkin{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.top .rep{display:none}}
+@media(max-width:640px){.top{grid-template-columns:auto 1fr}.top .dots{display:none}.talk{height:34px;padding:0 12px;font-size:13px}.talk-card .face{flex-direction:column;align-items:flex-start}}
 /* bildspel: nästa-knapp och räknare */
 .next{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 8px 0 18px;border:0;border-radius:999px;background:var(--hink,#141414);color:var(--hbg,#d3dc00);font:600 14.5px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);transition:background .4s,color .4s,opacity .3s}
-.next .n{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;opacity:.8}
+.next{white-space:nowrap}.next .n{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;opacity:.8}
 .next .ar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--hdot,#d21aa8);color:var(--hink,#141414)}
 .next .ar svg{animation:nudge 1.6s ease-in-out infinite}
 .next.up .ar svg{transform:rotate(180deg);animation:none}
@@ -208,8 +222,15 @@ footer a{color:#d3dc00}
   <header class="top">
     <a class="tag" href="/" aria-label="gtmengineer.se, till startsidan"><i aria-hidden="true"></i><span>gtmengineer<b>.se</b></span></a>
     <nav class="dots" aria-label="Rapportens kapitel" id="dots"></nav>
-    <span class="rep">Årsrapport 2026 · GTM i B2B</span>
+    <div class="tr"><span class="rep">Årsrapport 2026 · GTM i B2B</span><button class="talk" id="talk" type="button" aria-expanded="false" aria-controls="talk-card"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg>Prata om rapporten</button></div>
   </header>
+  <div class="win talk-card" id="talk-card" role="dialog" aria-label="Prata om rapporten" hidden>
+    <div class="bar"><i></i><i></i><i></i><span>prata-rapport.md</span><button class="x" id="talk-x" type="button" aria-label="Stäng">&times;</button></div>
+    <div class="wb">
+      <div class="face"><img src="../niklas-talar.jpg" alt="Niklas Gustavsson föreläser" style="object-position:50% 15%"><div><h4>Vill du gå igenom rapporten?</h4><p style="font-size:15px;opacity:.88">Boka 30 minuter med Niklas Gustavsson, GTM engineer, så pratar vi om vad trenderna betyder för er.</p></div></div>
+      <div class="btns"><a class="btn" href="https://cal.com/niklas-gustavsson-oec6fh/30min" target="_blank" rel="noopener">Boka ett möte</a><a class="btn ghost" href="/">Till gtmengineer.se</a></div>
+    </div>
+  </div>
 </div>
 
 <main>
@@ -1051,6 +1072,17 @@ document.body.insertAdjacentHTML('beforeend','<button class="next" id="next" typ
     if(k==='Home'){e.preventDefault();go(0);return}if(k==='End'){e.preventDefault();go(secs.length-1);return}
     if(!dir||!atEdge(dir))return;e.preventDefault();if(performance.now()>busy)go(cur()+dir);
   });
+}
+</script>
+<script>
+// "Prata om rapporten": knappen i headern fäller ut kortet; stäng med krysset, Esc eller klick utanför.
+{
+  const b=document.getElementById('talk'),c=document.getElementById('talk-card'),x=document.getElementById('talk-x');
+  const set=open=>{c.hidden=!open;b.setAttribute('aria-expanded',open);if(open)c.querySelector('.btn').focus({preventScroll:true})};
+  b.addEventListener('click',e=>{e.stopPropagation();set(c.hidden)});
+  x.addEventListener('click',()=>{set(false);b.focus()});
+  document.addEventListener('click',e=>{if(!c.hidden&&!c.contains(e.target))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!c.hidden){set(false);b.focus()}});
 }
 </script>
 </body>

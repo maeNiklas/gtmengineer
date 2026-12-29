@@ -106,7 +106,7 @@ footer{background:var(--bg);color:var(--ink);font-size:14px;padding:22px max(3vw
 @media(min-width:1001px){#start .wb img{aspect-ratio:16/9}#start h1{font-size:clamp(36px,3.4vw,52px)!important}}
 /* bildspel: nästa-knapp och räknare */
 .next{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 8px 0 18px;border:0;border-radius:999px;background:var(--hink,#141414);color:var(--hbg,#d3dc00);font:600 14.5px Inter,sans-serif;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,0,0,.55);transition:background .4s,color .4s,opacity .3s}
-.next .n{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;opacity:.8}
+.next{white-space:nowrap}.next .n{font:500 12px "JetBrains Mono",monospace;letter-spacing:.06em;opacity:.8}
 .next .ar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--hdot,#d21aa8);color:var(--hink,#141414)}
 .next .ar svg{animation:nudge 1.6s ease-in-out infinite}
 .next.up .ar svg{transform:rotate(180deg);animation:none}
