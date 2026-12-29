@@ -225,7 +225,7 @@ footer a{color:#d3dc00}
       <p class="run">Årsrapport · Utgåva 2026 · Publicerad 28 december 2026 · gtmengineer.se</p>
     </div>
     <div class="r">
-      <div class="fig"><canvas data-shape="loop" aria-label="Prickfigur: en självlärande loop runt årtalet 2026"></canvas></div>
+      <div class="fig"><canvas data-shape="loop" aria-label="Prickfigur: en självlärande loop runt texten GTM Rapport 2026"></canvas></div>
       <p class="hint">Dra muspekaren genom figuren</p>
     </div>
   </div>
@@ -991,18 +991,18 @@ footer a{color:#d3dc00}
   // interaktiv prickfigur på omslaget
   const cv=document.querySelector('canvas[data-shape="loop"]');
   if(cv){
-    const ctx=cv.getContext('2d');let pts=[],Wd=0,Ht=0,st=9,mx=-1e4,my=-1e4,col='#000',on=true;
+    const ctx=cv.getContext('2d');let pts=[],lab=null,Wd=0,Ht=0,st=9,mx=-1e4,my=-1e4,col='#000',on=true;
     const seed=n=>()=>(n=n*16807%2147483647)/2147483647;
     const build=()=>{Wd=cv.clientWidth;Ht=cv.clientHeight;if(!Wd||!Ht)return;const dpr=Math.min(devicePixelRatio||1,2);cv.width=Wd*dpr;cv.height=Ht*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);st=Wd<420?7:9;
       const o=document.createElement('canvas');o.width=Wd;o.height=Ht;const c=o.getContext('2d');c.fillStyle='#000';c.fillRect(0,0,Wd,Ht);
-      const R=Math.min(Wd,Ht)*.45,cx=Wd/2,cy=Ht/2;c.strokeStyle='#888';c.lineWidth=12;c.beginPath();c.arc(cx,cy,R,-Math.PI*.35,Math.PI*1.45);c.stroke();
+      const R=Math.min(Wd,Ht)*.45,cx=Wd/2,cy=Ht/2;c.strokeStyle='#888';c.lineWidth=Math.max(22,R*.1);c.beginPath();c.arc(cx,cy,R,-Math.PI*.35,Math.PI*1.45);c.stroke();
       const a=Math.PI*1.45,ax=cx+R*Math.cos(a),ay=cy+R*Math.sin(a);c.fillStyle='#888';c.save();c.translate(ax,ay);c.rotate(a+Math.PI/2);c.beginPath();c.moveTo(0,-R*.13);c.lineTo(R*.11,R*.02);c.lineTo(-R*.11,R*.02);c.closePath();c.fill();c.restore();
-      const f=Math.min(Wd*.21,Ht*.26);c.font=`700 ${f}px "Space Grotesk",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('2026',cx,cy);
+      const f=Math.min(Wd*.21,Ht*.26);c.font=`700 ${f}px "Space Grotesk",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText('2026',cx,cy+f*.24);lab={x:cx,y:cy-f*.52,s:Math.max(24,f*.4)};
       
       const d=c.getImageData(0,0,Wd,Ht).data,r=seed(9);pts=[];
       for(let y=st/2;y<Ht;y+=st)for(let x=st/2;x<Wd;x+=st){const v=d[((y|0)*Wd+(x|0))*4];if(v>40)pts.push({tx:x,ty:y,x:reduce?x:Wd/2+(r()-.5)*Wd*1.4,y:reduce?y:Ht/2+(r()-.5)*Ht*1.4,vx:0,vy:0,s:v/255,ph:r()*6.28})}
       col=getComputedStyle(cv.closest('.ch')).getPropertyValue('--dot').trim();draw()};
-    const draw=()=>{const b=st*.44;ctx.clearRect(0,0,Wd,Ht);ctx.fillStyle=col;ctx.beginPath();for(const p of pts){const r=b*(.4+.6*p.s);ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,6.283)}ctx.fill()};
+    const draw=()=>{const b=st*.44;ctx.clearRect(0,0,Wd,Ht);ctx.fillStyle=col;ctx.beginPath();for(const p of pts){const r=b*(.4+.6*p.s);ctx.moveTo(p.x+r,p.y);ctx.arc(p.x,p.y,r,0,6.283)}ctx.fill();if(lab){ctx.font=`900 ${lab.s}px Doto,monospace`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('GTM RAPPORT',lab.x,lab.y)}};
     const step=t=>{const R=Math.max(70,Wd*.12),R2=R*R;for(const p of pts){const wx=p.tx+Math.sin(t*.0012+p.ph)*.8,wy=p.ty+Math.cos(t*.001+p.ph)*.8;p.vx+=(wx-p.x)*.06;p.vy+=(wy-p.y)*.06;const dx=p.x-mx,dy=p.y-my,d2=dx*dx+dy*dy;if(d2<R2&&d2>.01){const d=Math.sqrt(d2),k=(1-d/R)*5.5;p.vx+=dx/d*k;p.vy+=dy/d*k}p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy}draw()};
     new ResizeObserver(build).observe(cv);document.fonts&&document.fonts.ready.then(build);
     if(!reduce){cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});cv.addEventListener('pointerleave',()=>{mx=my=-1e4});
